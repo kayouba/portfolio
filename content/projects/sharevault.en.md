@@ -14,7 +14,7 @@ heroStats:
     label: "documented architecture decisions"
 image: ./images/sharevault-links-journal.png
 imageAlt: "ShareVault interface: a contract's share links with their status (revoked, active) and the access log, whose integrity is verified through a SHA-256 hash chain"
-stack: ["Java 21", "Spring Boot 3.5", "PostgreSQL 16", "Angular 22", "Docker", "GitHub Actions", "Testcontainers", "Playwright"]
+stack: ["Java 21", "Spring Boot 3.5", "Spring Security", "PostgreSQL 16", "Flyway", "Angular 22", "Docker", "GitHub Actions", "Testcontainers", "Playwright"]
 links:
   github: "https://github.com/kayouba/sharevault"
   demo: "https://sharevault-9ea5.onrender.com"
@@ -52,6 +52,8 @@ figures:
     imageAlt: "Public page of a protected link: the visitor must enter the password before downloading"
     caption: "The recipient's view, no account needed: for a protected link, the file name isn't revealed until the password is entered. Every attempt is logged for the owner."
 ---
+
+At Sopra Steria, my work was on a confidential client application: nothing I could show. I needed a full-stack project of my own, visible end to end, from the database schema all the way to production. ShareVault is that project.
 
 The idea sounds simple: upload a document and share it with a link. The real question lies elsewhere. What happens when that link has to expire at a precise time, work only twice, require a password, be revocable on the spot — and two people click at the same instant? The heart of the project isn't the upload: it's evaluating an authorization at the moment of the request, and proving the access log hasn't been altered.
 

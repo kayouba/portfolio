@@ -14,7 +14,7 @@ heroStats:
     label: "décisions d'architecture documentées"
 image: ./images/sharevault-links-journal.png
 imageAlt: "Interface ShareVault : les liens de partage d'un contrat avec leur état (révoqué, actif) et le journal d'accès, dont l'intégrité est vérifiée par chaînage SHA-256"
-stack: ["Java 21", "Spring Boot 3.5", "PostgreSQL 16", "Angular 22", "Docker", "GitHub Actions", "Testcontainers", "Playwright"]
+stack: ["Java 21", "Spring Boot 3.5", "Spring Security", "PostgreSQL 16", "Flyway", "Angular 22", "Docker", "GitHub Actions", "Testcontainers", "Playwright"]
 links:
   github: "https://github.com/kayouba/sharevault"
   demo: "https://sharevault-9ea5.onrender.com"
@@ -52,6 +52,8 @@ figures:
     imageAlt: "Page publique d'un lien protégé : le visiteur doit saisir le mot de passe avant de télécharger"
     caption: "Côté destinataire, sans compte : pour un lien protégé, le nom du fichier n'est pas révélé avant la saisie du mot de passe. Chaque tentative est journalisée pour le propriétaire."
 ---
+
+Chez Sopra Steria, mon travail se faisait sur une application client confidentielle : rien que je puisse montrer. Il me fallait un projet full-stack à moi, visible de bout en bout, du schéma de base de données jusqu'à la mise en production. ShareVault est ce projet.
 
 Le principe paraît simple : déposer un document et le partager par un lien. La vraie question est ailleurs. Que se passe-t-il quand ce lien doit expirer à une date précise, ne servir que deux fois, exiger un mot de passe, pouvoir être révoqué sur-le-champ — et que deux personnes cliquent au même instant ? Le cœur du projet n'est pas l'upload : c'est l'évaluation d'une autorisation à l'instant de la requête, et la preuve que le journal d'accès n'a pas été modifié.
 
