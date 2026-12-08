@@ -74,12 +74,12 @@
     "eyebrow": "About",
     "title": "MIAGE graduate, trained by production",
     "badge": "Available immediately",
-    "bio": "I graduated from the MIAGE Master's program at the University of Bordeaux (2025), specializing in data analysis, automation, and software development. My apprenticeship at Sopra Steria and international stint at CMA CGM taught me to ship things that hold up in production — not just in a notebook.",
+    "bio": "I graduated from the MIAGE Master's program at the University of Bordeaux (2025), specializing in data analysis, automation, and software development. My internship and apprenticeship at Sopra Steria, plus an international stint at CMA CGM, taught me to ship things that hold up in production — not just in a notebook.",
     "stats": [
       {
-        "value": "18",
+        "value": "16",
         "unit": "mo",
-        "label": "in apprenticeship"
+        "label": "at Sopra Steria (internship + apprenticeship)"
       },
       {
         "value": "4",
@@ -99,7 +99,7 @@
     "items": [
       {
         "org": "Sopra Steria",
-        "role": "Apprentice Software Engineer / Developer",
+        "role": "Intern, then apprentice — Software Engineer / Developer",
         "place": "Bordeaux, France",
         "dates": "May 2024 – September 2025",
         "bullets": [

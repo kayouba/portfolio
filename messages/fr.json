@@ -74,12 +74,12 @@
     "eyebrow": "À propos",
     "title": "Diplômé MIAGE, formé par la production",
     "badge": "Disponible immédiatement",
-    "bio": "Diplômé du Master MIAGE de l'Université de Bordeaux (2025), je me spécialise en analyse de données, automatisation et développement logiciel. Mon alternance chez Sopra Steria et mon expérience internationale chez CMA CGM m'ont appris à livrer des solutions qui tiennent en production — pas seulement dans un notebook.",
+    "bio": "Diplômé du Master MIAGE de l'Université de Bordeaux (2025), je me spécialise en analyse de données, automatisation et développement logiciel. Mon stage puis mon alternance chez Sopra Steria et mon expérience internationale chez CMA CGM m'ont appris à livrer des solutions qui tiennent en production — pas seulement dans un notebook.",
     "stats": [
       {
-        "value": "18",
+        "value": "16",
         "unit": "mois",
-        "label": "en alternance"
+        "label": "chez Sopra Steria (stage + alternance)"
       },
       {
         "value": "4",
@@ -99,7 +99,7 @@
     "items": [
       {
         "org": "Sopra Steria",
-        "role": "Alternant Ingénieur Logiciel / Développeur",
+        "role": "Stagiaire puis alternant — Ingénieur logiciel / Développeur",
         "place": "Bordeaux",
         "dates": "Mai 2024 – Septembre 2025",
         "bullets": [
