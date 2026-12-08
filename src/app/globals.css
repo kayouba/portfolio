@@ -1,13 +1,12 @@
 @import 'tailwindcss';
 
 @theme inline {
-  --font-display: var(--font-bebas), sans-serif;
-  --font-sans: var(--font-public-sans), system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), 'SF Mono', monospace;
+  --font-sans: var(--font-schibsted), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), 'SF Mono', ui-monospace, monospace;
 
   --color-bg: var(--bg);
   --color-surface: var(--surface);
-  --color-border: var(--border);
+  --color-rule: var(--rule);
   --color-ink: var(--ink);
   --color-sub: var(--sub);
   --color-accent: var(--accent);
@@ -15,56 +14,60 @@
 }
 
 :root {
-  --bg: #ded4b9;
-  --surface: #e6ddc5;
-  --border: #c3b895;
-  --ink: #28221a;
-  --sub: #5c5346;
+  --bg: #faf9f6;
+  --surface: #f2f0eb;
+  --rule: #e3e0d8;
+  --ink: #1a1a18;
+  --sub: #5d5b54;
   --accent: #1f3a66;
-  --accent-ink: #f2ede0;
-  --grain-blend: multiply;
+  --accent-ink: #faf9f6;
+  --mat: #ffffff;
+  --mat-rule: #e3e0d8;
 }
 
 :root[data-theme='dark'] {
-  --bg: #201c15;
-  --surface: #2a251c;
-  --border: #463e2c;
-  --ink: #ece4d2;
-  --sub: #a69a80;
-  --accent: #8fa9dd;
-  --accent-ink: #1a1610;
-  --grain-blend: soft-light;
+  --bg: #131312;
+  --surface: #1c1c1a;
+  --rule: #2e2d2a;
+  --ink: #edebe6;
+  --sub: #a4a199;
+  --accent: #93aee3;
+  --accent-ink: #131312;
+  --mat: #f2f0eb;
+  --mat-rule: #3a3935;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']):not([data-theme='dark']) {
-    --bg: #201c15;
-    --surface: #2a251c;
-    --border: #463e2c;
-    --ink: #ece4d2;
-    --sub: #a69a80;
-    --accent: #8fa9dd;
-    --accent-ink: #1a1610;
-    --grain-blend: soft-light;
+    --bg: #131312;
+    --surface: #1c1c1a;
+    --rule: #2e2d2a;
+    --ink: #edebe6;
+    --sub: #a4a199;
+    --accent: #93aee3;
+    --accent-ink: #131312;
+    --mat: #f2f0eb;
+    --mat-rule: #3a3935;
   }
 }
 
 * {
-  border-color: var(--color-border);
+  border-color: var(--color-rule);
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
   color-scheme: light dark;
 }
 
 body {
   background-color: var(--color-bg);
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='linear' slope='0.06'/></feComponentTransfer></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-  background-attachment: fixed;
-  background-blend-mode: var(--grain-blend);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-feature-settings: 'ss01';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
@@ -74,6 +77,7 @@ body {
 
 a:focus-visible,
 button:focus-visible,
+summary:focus-visible,
 [tabindex]:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
@@ -84,15 +88,50 @@ button:focus-visible,
   font-variant-numeric: tabular-nums;
 }
 
-/* Charts/figures are static exports with a light, print-style background —
-   framing them in a fixed light mat (never the dark-mode surface) reads as
-   "a printed figure on the page" instead of a stray white box breaking the
-   dark theme. The mat color stays the same in both themes on purpose. */
+/* Charts and screenshots are static exports with light backgrounds: they sit on a
+   light mat in both themes so they read as placed figures, not stray white boxes. */
 .figure-frame {
-  background: #ede4cd;
-  border: 1px solid #c3b895;
-  border-radius: 2px;
-  padding: clamp(0.75rem, 2.5vw, 1.75rem);
+  background: var(--mat);
+  border: 1px solid var(--mat-rule);
+  border-radius: 6px;
+  padding: clamp(0.5rem, 1.6vw, 1rem);
+}
+.figure-frame img {
+  border-radius: 3px;
+}
+
+/* Prose from Markdown project bodies */
+.prose-body > * + * {
+  margin-top: 1.25em;
+}
+.prose-body a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.prose-body strong {
+  font-weight: 600;
+}
+.prose-body ul,
+.prose-body ol {
+  padding-left: 1.25em;
+}
+.prose-body ul {
+  list-style: disc;
+}
+.prose-body ol {
+  list-style: decimal;
+}
+.prose-body li + li {
+  margin-top: 0.4em;
+}
+.prose-body code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--color-surface);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
 }
 
 .reading-progress {
@@ -101,33 +140,30 @@ button:focus-visible,
   top: 0;
   left: 0;
   right: 0;
-  height: 3px;
+  height: 2px;
   z-index: 60;
   transform-origin: left;
   transform: scaleX(0);
   background: var(--color-accent);
 }
 
-/* ====== Scroll-driven reveal (progressive enhancement) ======
-   Elements are fully visible by default. Only browsers that support
-   scroll-driven animations (animation-timeline: view()) get the
-   fade/rise-in effect, gated behind @supports so unsupported browsers
-   never see a hidden element waiting on JS that never comes. */
+/* Scroll-driven reveal, progressive enhancement: elements stay visible by default,
+   only browsers with animation-timeline get the fade-in. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .reveal {
       opacity: 0;
       animation: reveal-in ease-out both;
       animation-timeline: view();
-      animation-range: entry 0% cover 25%;
+      animation-range: entry 0% cover 22%;
     }
   }
 
   @supports (animation-timeline: scroll()) {
     header.site-header {
-      animation: header-shadow linear both;
+      animation: header-rule linear both;
       animation-timeline: scroll(root);
-      animation-range: 0 120px;
+      animation-range: 0 80px;
     }
 
     .reading-progress {
@@ -138,15 +174,33 @@ button:focus-visible,
   }
 }
 
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes header-rule {
+  from {
+    border-bottom-color: transparent;
+  }
+  to {
+    border-bottom-color: var(--color-rule);
+  }
+}
+
 @keyframes reading-progress-fill {
   to {
     transform: scaleX(1);
   }
 }
 
-/* Printing (or any full-page capture) doesn't scroll the page, so
-   scroll-linked reveal animations never reach their "entered" state —
-   force the resting, fully-visible frame instead. */
+/* Printing doesn't scroll, so scroll-linked reveals would never finish. */
 @media print {
   .reveal {
     opacity: 1 !important;
@@ -159,27 +213,6 @@ button:focus-visible,
   }
 }
 
-@keyframes reveal-in {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes header-shadow {
-  from {
-    box-shadow: 0 1px 0 transparent;
-  }
-  to {
-    box-shadow: 0 1px 0 var(--color-border);
-  }
-}
-
-/* Underline that draws in from the left on hover/focus, retracts to the right */
 .link-underline {
   position: relative;
   text-decoration: none;

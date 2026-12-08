@@ -17,32 +17,58 @@
   "hero": {
     "eyebrow": "Bordeaux, France",
     "name": "Kayou Ba",
-    "roles": ["Data Analyst", "Développeur Full-Stack", "Sports Analytics"],
+    "roles": [
+      "Data Analyst",
+      "Développeur Full-Stack",
+      "Sports Analytics"
+    ],
     "pitch": "J'analyse des données et je construis les outils qui les exploitent — avec un vrai goût pour la donnée appliquée au sport.",
     "ctaPrimary": "Me contacter",
     "ctaSecondary": "Télécharger mon CV",
     "jumpToProjects": "Voir mes projets",
     "signals": [
-      { "label": "Master MIAGE", "value": "Université de Bordeaux" },
-      { "label": "TOEIC 985/990", "value": "Anglais C1" },
-      { "label": "Disponible", "value": "immédiatement" }
-    ]
+      {
+        "label": "Master MIAGE",
+        "value": "Université de Bordeaux"
+      },
+      {
+        "label": "TOEIC 985/990",
+        "value": "Anglais C1"
+      },
+      {
+        "label": "Basé à",
+        "value": "Bordeaux, France"
+      }
+    ],
+    "available": "Disponible immédiatement",
+    "portraitAlt": "Portrait de Kayou Ba"
   },
   "projects": {
     "eyebrow": "Projets",
-    "title": "Trois questions, trois angles de données",
-    "intro": "Simulation statistique, analyse de performance sportive, outils d'aide à la décision — le même fil rouge à chaque fois : la data appliquée au sport.",
+    "title": "Quatre projets, deux terrains",
+    "intro": "Une application full-stack déployée en production, et trois analyses de données appliquées au sport. Chaque projet part d'une question et se lit comme un court article.",
     "readMore": "Découvrir le projet",
-    "visitDemo": "Voir le dashboard",
+    "visitDemo": "Voir la démo en ligne",
     "numberPrefix": "Projet",
     "draftBadge": "Article bientôt en ligne",
     "teasers": [],
     "soonCard": {
       "title": "Dashboard Power BI",
       "description": "Visualisation interactive d'un jeu de données publiques pour faciliter la prise de décision : KPIs dynamiques, filtres et analyses prédictives.",
-      "tech": ["Power BI", "DAX", "ETL"],
+      "tech": [
+        "Power BI",
+        "DAX",
+        "ETL"
+      ],
       "status": "Bientôt"
-    }
+    },
+    "categories": {
+      "software": "Ingénierie logicielle",
+      "data": "Data appliquée au sport"
+    },
+    "backToProjects": "Tous les projets",
+    "nextProject": "Projet suivant",
+    "stackLabel": "Stack"
   },
   "about": {
     "eyebrow": "À propos",
@@ -50,9 +76,21 @@
     "badge": "Disponible immédiatement",
     "bio": "Diplômé du Master MIAGE de l'Université de Bordeaux (2025), je me spécialise en analyse de données, automatisation et développement logiciel. Mon alternance chez Sopra Steria et mon expérience internationale chez CMA CGM m'ont appris à livrer des solutions qui tiennent en production — pas seulement dans un notebook.",
     "stats": [
-      { "value": "18", "unit": "mois", "label": "en alternance" },
-      { "value": "3", "unit": "", "label": "projets data publiés" },
-      { "value": "985", "unit": "/990", "label": "score TOEIC" }
+      {
+        "value": "18",
+        "unit": "mois",
+        "label": "en alternance"
+      },
+      {
+        "value": "4",
+        "unit": "",
+        "label": "projets publiés"
+      },
+      {
+        "value": "985",
+        "unit": "/990",
+        "label": "score TOEIC"
+      }
     ]
   },
   "experience": {
@@ -70,7 +108,13 @@
           "Mise en place de tests automatisés avec UiPath",
           "Travail en méthodologie Agile / Scrum"
         ],
-        "tags": ["Java", "Angular", "Python", "VBA", "UiPath"]
+        "tags": [
+          "Java",
+          "Angular",
+          "Python",
+          "VBA",
+          "UiPath"
+        ]
       },
       {
         "org": "CMA CGM",
@@ -82,7 +126,11 @@
           "Digitalisation des processus clients",
           "Analyse de données pour soutenir la croissance de part de marché"
         ],
-        "tags": ["Data Analysis", "Gestion de projet", "FinTech"]
+        "tags": [
+          "Data Analysis",
+          "Gestion de projet",
+          "FinTech"
+        ]
       },
       {
         "org": "Master MIAGE — Université de Bordeaux",
@@ -103,19 +151,52 @@
     "categories": [
       {
         "title": "Data & ML",
-        "tags": ["Python", "Pandas", "NumPy", "scikit-learn", "SQL", "Statistiques", "Machine Learning", "Power BI"]
+        "tags": [
+          "Python",
+          "Pandas",
+          "NumPy",
+          "scikit-learn",
+          "SQL",
+          "Statistiques",
+          "Machine Learning",
+          "Power BI"
+        ]
       },
       {
         "title": "Développement",
-        "tags": ["Angular", "TypeScript", "Java", "Spring Boot", "VBA", "HTML / CSS", "JavaScript"]
+        "tags": [
+          "Java",
+          "Spring Boot",
+          "Angular",
+          "TypeScript",
+          "PostgreSQL",
+          "JavaScript",
+          "HTML / CSS",
+          "VBA"
+        ]
       },
       {
-        "title": "Automatisation",
-        "tags": ["UiPath (RPA)", "VBA / Excel avancé", "Tests automatisés"]
+        "title": "Qualité & automatisation",
+        "tags": [
+          "Tests automatisés",
+          "Testcontainers",
+          "Playwright",
+          "GitHub Actions",
+          "UiPath",
+          "VBA / Excel avancé"
+        ]
       },
       {
-        "title": "Outils & Cloud",
-        "tags": ["Git & GitHub", "Jupyter", "Agile / Scrum", "Jira", "Vercel", "Streamlit"]
+        "title": "Outils & méthodes",
+        "tags": [
+          "Git & GitHub",
+          "Docker",
+          "Jupyter",
+          "Streamlit",
+          "Agile / Scrum",
+          "Jira",
+          "Vercel"
+        ]
       }
     ]
   },
@@ -123,21 +204,31 @@
     "eyebrow": "Certifications",
     "title": "Certifications obtenues",
     "items": [
-      { "title": "Master MIAGE", "detail": "Université de Bordeaux — 2025" },
-      { "title": "TOEIC 985/990", "detail": "Niveau C1 — anglais professionnel" },
-      { "title": "Duolingo English Test", "detail": "Score : 135/160" }
+      {
+        "title": "Master MIAGE",
+        "detail": "Université de Bordeaux — 2025"
+      },
+      {
+        "title": "TOEIC 985/990",
+        "detail": "Niveau C1 — anglais professionnel"
+      },
+      {
+        "title": "Duolingo English Test",
+        "detail": "Score : 135/160"
+      }
     ]
   },
   "contact": {
     "eyebrow": "Contact",
     "title": "Prenons contact",
-    "intro": "Disponible immédiatement pour de nouvelles opportunités — Data Scientist, Data Analyst, Software/Full-Stack Engineer, Business Analyst, RPA/Automation Engineer.",
+    "intro": "Disponible immédiatement pour un poste de Data Analyst, Data Scientist, Software / Full-Stack Engineer ou Business Analyst. Le plus simple : un email.",
     "email": "kayouba818@gmail.com",
     "linkedin": "linkedin.com/in/kayouba",
     "linkedinUrl": "https://www.linkedin.com/in/kayouba",
     "github": "github.com/kayouba",
     "githubUrl": "https://github.com/kayouba",
-    "ctaButton": "Envoyer un email"
+    "ctaButton": "Envoyer un email",
+    "copyHint": "Écrire à"
   },
   "footer": {
     "text": "© 2026 Kayou Ba — Data Analyst & Développeur"

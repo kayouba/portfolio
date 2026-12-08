@@ -1,21 +1,14 @@
 import type { Metadata } from 'next';
-import { Bebas_Neue, Public_Sans, JetBrains_Mono } from 'next/font/google';
+import { Schibsted_Grotesk, JetBrains_Mono } from 'next/font/google';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import '../globals.css';
 
-const bebas = Bebas_Neue({
-  weight: '400',
+const schibsted = Schibsted_Grotesk({
   subsets: ['latin'],
-  variable: '--font-bebas',
-  display: 'swap',
-});
-
-const publicSans = Public_Sans({
-  subsets: ['latin'],
-  variable: '--font-public-sans',
+  variable: '--font-schibsted',
   display: 'swap',
 });
 
@@ -111,7 +104,7 @@ export default async function LocaleLayout({
   };
 
   return (
-    <html lang={locale} className={`${bebas.variable} ${publicSans.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+    <html lang={locale} className={`${schibsted.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
         <script

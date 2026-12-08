@@ -21,14 +21,21 @@ export function ThemeToggle({ lightLabel, darkLabel }: { lightLabel: string; dar
     localStorage.setItem('theme', next);
   }
 
+  const label = theme === 'dark' ? lightLabel : darkLabel;
+
   return (
     <button
       type="button"
       onClick={toggle}
-      aria-label={theme === 'dark' ? lightLabel : darkLabel}
-      className="font-mono text-[0.7rem] uppercase tracking-wider border border-border rounded-sm px-3 py-2.5 text-sub transition-colors hover:border-ink hover:text-ink active:scale-95"
+      aria-label={label}
+      title={label}
+      className="flex h-10 w-10 items-center justify-center rounded-full text-sub transition-colors hover:bg-surface hover:text-ink"
     >
-      {theme === 'dark' ? lightLabel : darkLabel}
+      {/* Half-filled disc: reads as "contrast" in both themes, no emoji. */}
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <circle cx="8" cy="8" r="6.25" stroke="currentColor" strokeWidth="1.5" />
+        <path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor" />
+      </svg>
     </button>
   );
 }

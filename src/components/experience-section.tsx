@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server';
+import { SectionHeading } from './section-heading';
 
 type Entry = {
   org: string;
@@ -14,44 +15,35 @@ export async function ExperienceSection() {
   const items = t.raw('items') as Entry[];
 
   return (
-    <section id="experience" className="border-t border-border">
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
-        <div className="reveal">
-          <span className="mb-3 block font-mono text-[0.75rem] uppercase tracking-[0.1em] text-accent">
-            {t('eyebrow')}
-          </span>
-          <h2 className="font-display text-[clamp(2.2rem,5vw,3.4rem)] leading-[0.95]">{t('title')}</h2>
-        </div>
+    <section id="experience" className="border-t border-rule">
+      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+        <SectionHeading index="02" eyebrow={t('eyebrow')} title={t('title')} />
 
-        <ol className="mt-12 flex flex-col gap-10">
+        <ol className="mt-14 border-t border-rule">
           {items.map((entry) => (
-            <li key={`${entry.org}-${entry.dates}`} className="reveal grid gap-2 border-t border-border pt-8 first:border-t-0 first:pt-0 sm:grid-cols-[200px_1fr]">
-              <div className="font-mono text-[0.8rem] text-sub">{entry.dates}</div>
+            <li
+              key={`${entry.org}-${entry.dates}`}
+              className="reveal grid gap-3 border-b border-rule py-9 md:grid-cols-[220px_1fr] md:gap-10"
+            >
               <div>
-                <h3 className="font-display text-[1.4rem] leading-tight">{entry.org}</h3>
-                <p className="mt-1 text-[0.95rem] text-sub">
-                  {entry.role} — {entry.place}
-                </p>
+                <p className="font-mono text-[0.78rem] tabular-nums text-sub">{entry.dates}</p>
+                <p className="mt-1 text-[0.85rem] text-sub">{entry.place}</p>
+              </div>
+              <div>
+                <h3 className="text-[1.3rem] font-semibold leading-tight tracking-[-0.015em]">{entry.org}</h3>
+                <p className="mt-1 text-[0.98rem] text-accent">{entry.role}</p>
                 {entry.bullets.length > 0 && (
-                  <ul className="mt-4 flex flex-col gap-2">
+                  <ul className="mt-5 flex max-w-[68ch] flex-col gap-2.5">
                     {entry.bullets.map((bullet) => (
-                      <li key={bullet} className="flex gap-2 text-[0.95rem] leading-relaxed text-ink/80">
-                        <span aria-hidden="true" className="text-accent">
-                          —
-                        </span>
+                      <li key={bullet} className="relative pl-5 text-[0.98rem] leading-relaxed text-ink">
+                        <span aria-hidden="true" className="absolute left-0 top-[0.7em] h-px w-2.5 bg-sub" />
                         {bullet}
                       </li>
                     ))}
                   </ul>
                 )}
                 {entry.tags.length > 0 && (
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {entry.tags.map((tag) => (
-                      <span key={tag} className="rounded-sm border border-border bg-surface px-2.5 py-1 font-mono text-[0.72rem] text-sub">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
+                  <p className="mt-5 font-mono text-[0.75rem] text-sub">{entry.tags.join('  ·  ')}</p>
                 )}
               </div>
             </li>
