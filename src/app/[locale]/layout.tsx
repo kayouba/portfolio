@@ -94,12 +94,12 @@ export default async function LocaleLayout({
     '@type': 'Person',
     name: 'Kayou Ba',
     url: 'https://kayouba.pro',
-    jobTitle: 'Data Analyst & Developer',
+    jobTitle: 'Full Stack Developer (Java / Angular) & Data Analyst',
     alumniOf: {
       '@type': 'CollegeOrUniversity',
       name: 'Université de Bordeaux',
     },
-    knowsAbout: ['Data Analysis', 'Python', 'Sports Analytics', 'Automation', 'Software Engineering'],
+    knowsAbout: ['Java', 'Spring Boot', 'Angular', 'Software Engineering', 'Data Analysis', 'Python', 'SQL', 'Sports Analytics'],
     sameAs: ['https://github.com/kayouba', 'https://www.linkedin.com/in/kayouba'],
   };
 

@@ -10,7 +10,7 @@ export async function SkillsSection() {
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
         <SectionHeading index="04" eyebrow={t('eyebrow')} title={t('title')} />
 
-        <div className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {categories.map((category) => (
             <div key={category.title} className="reveal border-t border-ink pt-5">
               <h3 className="text-[1rem] font-semibold tracking-[-0.01em]">{category.title}</h3>

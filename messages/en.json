@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "Kayou Ba — Data Analyst & Developer | Portfolio",
-    "description": "Portfolio of Kayou Ba, Data Analyst and developer specialized in Python, SQL, statistical analysis and web development. Passionate about data applied to sport.",
-    "keywords": "Kayou Ba, Data Analyst, Data Scientist, Developer, Python, SQL, Sports Analytics, Portfolio, Bordeaux, MIAGE"
+    "title": "Kayou Ba — Full Stack Developer (Java / Angular) & Data Analyst | Portfolio",
+    "description": "Portfolio of Kayou Ba, full stack Java / Angular developer and data analyst. Spring Boot and Angular web apps shipped to production, data analysis in Python and SQL, data applied to sport.",
+    "keywords": "Kayou Ba, Full Stack Developer, Java, Spring Boot, Angular, Data Analyst, Python, SQL, Portfolio, Bordeaux, MIAGE"
   },
   "nav": {
     "brand": "Kayou Ba",
@@ -18,26 +18,25 @@
     "eyebrow": "Bordeaux, France",
     "name": "Kayou Ba",
     "roles": [
-      "Data Analyst",
-      "Full-Stack Developer",
-      "Sports Analytics"
+      "Full Stack Developer (Java / Angular)",
+      "Data Analyst"
     ],
-    "pitch": "I analyze data and build the tools that put it to work — with a real appetite for data applied to sport.",
+    "pitch": "I build Spring Boot / Angular web applications end to end, and I analyze data to get answers that hold up — with a particular appetite for data applied to sport.",
     "ctaPrimary": "Get in touch",
     "ctaSecondary": "Download my resume",
     "jumpToProjects": "See my projects",
     "signals": [
       {
         "label": "MSc MIAGE",
-        "value": "University of Bordeaux"
+        "value": "Data & AI — Bordeaux"
       },
       {
         "label": "TOEIC 985/990",
-        "value": "C1 English"
+        "value": "Fluent English"
       },
       {
-        "label": "Based in",
-        "value": "Bordeaux, France"
+        "label": "Based in Bordeaux",
+        "value": "Open to anywhere in France"
       }
     ],
     "available": "Available immediately",
@@ -74,7 +73,7 @@
     "eyebrow": "About",
     "title": "MIAGE graduate, trained by production",
     "badge": "Available immediately",
-    "bio": "I graduated from the MIAGE Master's program at the University of Bordeaux (2025), specializing in data analysis, automation, and software development. My internship and apprenticeship at Sopra Steria, plus an international stint at CMA CGM, taught me to ship things that hold up in production — not just in a notebook.",
+    "bio": "I graduated from the MIAGE Master's program at the University of Bordeaux (Data & AI track, 2025). I build Java / Angular web applications and I analyze data. At Sopra Steria, for EDF, I worked in a Scrum team evolving an application that manages access to nuclear sites, from the Spring Boot back end to the Angular front end. ShareVault, my personal project, shows what I build on my own end to end, all the way to production.",
     "stats": [
       {
         "value": "16",
@@ -98,43 +97,67 @@
     "title": "Background",
     "items": [
       {
-        "org": "Sopra Steria",
-        "role": "Intern, then apprentice — Software Engineer / Developer",
+        "org": "Sopra Steria — EDF account",
+        "role": "Software Engineer",
         "place": "Bordeaux, France",
         "dates": "May 2024 – September 2025",
-        "bullets": [
-          "Full-stack development of business-critical web applications for the energy industry (EDF), front to back",
-          "Maintained 80+ VBA automation applications as part of an ongoing application-maintenance contract (TMA)",
-          "Set up automated testing with UiPath",
-          "Worked within an Agile / Scrum team"
-        ],
-        "tags": [
-          "Java",
-          "Angular",
-          "Python",
-          "VBA",
-          "UiPath"
+        "bullets": [],
+        "tags": [],
+        "phases": [
+          {
+            "title": "Java / Angular web application maintenance",
+            "period": "Apprenticeship · 2024 – 2025",
+            "bullets": [
+              "HR access-management system controlling entry to EDF nuclear sites based on clearances, in an 11-person Scrum team",
+              "Build and Run: impact analysis, estimating changes, operational maintenance and bug fixing",
+              "Spring Boot back end (REST APIs, Spring Data JPA), Angular front end and Thymeleaf templates",
+              "JUnit unit tests, code reviews on GitLab, continuous integration with Jenkins",
+              "Automated testing with UiPath and Orchestrator: multiple accounts, clearance levels, database side effects",
+              "Python and SQL pipelines feeding an automated weekly report"
+            ],
+            "tags": [
+              "Java",
+              "Spring Boot",
+              "Spring Data JPA",
+              "Angular",
+              "Thymeleaf",
+              "SQL Server",
+              "GitLab",
+              "Jenkins",
+              "UiPath"
+            ]
+          },
+          {
+            "title": "VBA / Excel application maintenance",
+            "period": "Internship · 2024",
+            "bullets": [
+              "Maintained 80+ business VBA / Excel applications: requirements gathering, specifications, testing"
+            ],
+            "tags": [
+              "VBA",
+              "Excel",
+              "Jira",
+              "Confluence"
+            ]
+          }
         ]
       },
       {
         "org": "CMA CGM",
-        "role": "Assistant Project Manager",
+        "role": "Data & Business Analyst — internship",
         "place": "Nouakchott, Mauritania",
         "dates": "April 2023 – July 2023",
         "bullets": [
-          "Rolled out an electronic payment solution",
-          "Digitized client-facing processes",
-          "Analyzed data to support market-share growth"
+          "Feasibility study for an online payment solution: regulatory framework, banking requirements"
         ],
         "tags": [
-          "Data Analysis",
-          "Project Management",
-          "FinTech"
+          "Excel",
+          "Power BI"
         ]
       },
       {
         "org": "MSc MIAGE — University of Bordeaux",
-        "role": "IT methods applied to business management",
+        "role": "Data & AI track",
         "place": "Bordeaux",
         "dates": "2023 – 2025",
         "bullets": [
@@ -147,81 +170,105 @@
   },
   "skills": {
     "eyebrow": "Skills",
-    "title": "The tools, from raw data to production",
+    "title": "The tools, from back end to analysis",
     "categories": [
       {
-        "title": "Data & ML",
+        "title": "Back end",
         "tags": [
-          "Python",
-          "Pandas",
-          "NumPy",
-          "scikit-learn",
-          "SQL",
-          "Statistics",
-          "Machine Learning",
-          "Power BI"
+          "Java 21",
+          "Spring Boot 3",
+          "Spring Security",
+          "Spring Data JPA",
+          "REST APIs",
+          "Maven",
+          "Thymeleaf"
         ]
       },
       {
-        "title": "Development",
+        "title": "Front end",
         "tags": [
-          "Java",
-          "Spring Boot",
           "Angular",
           "TypeScript",
-          "PostgreSQL",
-          "JavaScript",
+          "Angular Material",
           "HTML / CSS",
-          "VBA"
+          "Vue.js"
         ]
       },
       {
-        "title": "Quality & automation",
+        "title": "Databases",
         "tags": [
-          "Automated testing",
+          "Advanced SQL",
+          "PostgreSQL",
+          "SQL Server",
+          "Flyway"
+        ]
+      },
+      {
+        "title": "Data & analysis",
+        "tags": [
+          "Python",
+          "pandas",
+          "NumPy",
+          "statsmodels",
+          "scikit-learn",
+          "PySpark",
+          "Power BI",
+          "Streamlit"
+        ]
+      },
+      {
+        "title": "Testing & DevOps",
+        "tags": [
+          "JUnit 5",
+          "Mockito",
           "Testcontainers",
           "Playwright",
+          "Docker",
           "GitHub Actions",
-          "UiPath",
-          "Advanced VBA / Excel"
+          "GitLab",
+          "Jenkins"
         ]
       },
       {
         "title": "Tools & practices",
         "tags": [
-          "Git & GitHub",
-          "Docker",
-          "Jupyter",
-          "Streamlit",
-          "Agile / Scrum",
+          "Scrum",
+          "Code reviews",
           "Jira",
-          "Vercel"
+          "Confluence",
+          "UiPath",
+          "Node.js",
+          "Laravel"
         ]
       }
     ]
   },
   "certifications": {
     "eyebrow": "Certifications",
-    "title": "Certifications earned",
+    "title": "Education & languages",
     "items": [
       {
-        "title": "MSc MIAGE",
+        "title": "MSc MIAGE, Data & AI track",
         "detail": "University of Bordeaux — 2025"
       },
       {
         "title": "TOEIC 985/990",
-        "detail": "C1 level — professional English"
+        "detail": "Fluent English"
       },
       {
         "title": "Duolingo English Test",
         "detail": "Score: 135/160"
+      },
+      {
+        "title": "Languages",
+        "detail": "French and Fula (native) · fluent English · basic Spanish"
       }
     ]
   },
   "contact": {
     "eyebrow": "Contact",
     "title": "Let's talk",
-    "intro": "Available immediately for a Data Analyst, Data Scientist, Software / Full-Stack Engineer or Business Analyst role. The simplest way in: an email.",
+    "intro": "Available immediately and open to relocating anywhere in France, for a Full Stack Java / Angular Developer, Data Analyst, Data Scientist or Business Analyst role. The simplest way in: an email.",
     "email": "kayouba818@gmail.com",
     "linkedin": "linkedin.com/in/kayouba",
     "linkedinUrl": "https://www.linkedin.com/in/kayouba",
@@ -231,7 +278,7 @@
     "copyHint": "Write to"
   },
   "footer": {
-    "text": "© 2026 Kayou Ba — Data Analyst & Developer"
+    "text": "© 2026 Kayou Ba — Full Stack Developer & Data Analyst"
   },
   "theme": {
     "light": "Light",

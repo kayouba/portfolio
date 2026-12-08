@@ -24,10 +24,10 @@ export async function Hero() {
           <p className="mt-5 text-[clamp(1.15rem,2.2vw,1.45rem)] font-medium leading-snug tracking-[-0.01em]">
             {roles.map((role, i) => (
               <span key={role}>
-                <span className={`whitespace-nowrap ${i === 0 ? 'text-accent' : 'text-ink'}`}>{role}</span>
+                <span className={i === 0 ? 'text-accent' : 'text-ink'}>{role}</span>
                 {i < roles.length - 1 && (
-                  <span aria-hidden="true" className="px-2 text-rule">
-                    /
+                  <span aria-hidden="true" className="px-2.5 text-sub">
+                    ·
                   </span>
                 )}
               </span>
