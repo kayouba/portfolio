@@ -1,10 +1,13 @@
 import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
+import { LogoMono } from './org-logo';
 
 export async function Hero() {
   const t = await getTranslations('hero');
   const roles = t.raw('roles') as string[];
   const signals = t.raw('signals') as { label: string; value: string }[];
+  const tx = await getTranslations('experience');
+  const orgs = (tx.raw('items') as { org: string; logo?: string }[]).filter((o) => o.logo);
 
   return (
     <section className="mx-auto max-w-6xl px-5 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-20">
@@ -76,7 +79,16 @@ export async function Hero() {
         </div>
       </div>
 
-      <dl className="mt-16 grid grid-cols-1 border-t border-rule sm:grid-cols-3">
+      <div className="mt-14 flex flex-wrap items-center gap-x-10 gap-y-5">
+        <span className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-sub">{t('logosLabel')}</span>
+        {orgs.map((o) => (
+          <span key={o.logo} className="text-sub/80 transition-colors hover:text-ink">
+            <LogoMono logo={o.logo!} name={o.org.split(' — ')[0] ?? o.org} height={o.logo === 'sopra-steria' ? 18 : o.logo === 'cma-cgm' ? 40 : 30} />
+          </span>
+        ))}
+      </div>
+
+      <dl className="mt-10 grid grid-cols-1 border-t border-rule sm:grid-cols-3">
         {signals.map((signal) => (
           <div key={signal.label} className="border-b border-rule py-5 sm:border-b-0 sm:pr-6 sm:[&:not(:first-child)]:border-l sm:[&:not(:first-child)]:pl-6">
             <dt className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-sub">{signal.label}</dt>

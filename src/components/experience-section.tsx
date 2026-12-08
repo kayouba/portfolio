@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import { SectionHeading } from './section-heading';
+import { LogoTile } from './org-logo';
 
 type Phase = {
   title: string;
@@ -16,6 +17,7 @@ type Entry = {
   bullets: string[];
   tags: string[];
   phases?: Phase[];
+  logo?: string;
 };
 
 function Bullets({ items }: { items: string[] }) {
@@ -57,8 +59,13 @@ export async function ExperienceSection() {
                 <p className="mt-1 text-[0.85rem] text-sub">{entry.place}</p>
               </div>
               <div>
-                <h3 className="text-[1.3rem] font-semibold leading-tight tracking-[-0.015em]">{entry.org}</h3>
-                <p className="mt-1 text-[0.98rem] text-accent">{entry.role}</p>
+                <div className="flex items-center gap-4">
+                  {entry.logo && <LogoTile logo={entry.logo} name={entry.org.split(' — ')[0] ?? entry.org} />}
+                  <div>
+                    <h3 className="text-[1.3rem] font-semibold leading-tight tracking-[-0.015em]">{entry.org}</h3>
+                    <p className="mt-1 text-[0.98rem] text-accent">{entry.role}</p>
+                  </div>
+                </div>
 
                 <Bullets items={entry.bullets} />
                 <Tags items={entry.tags} />
