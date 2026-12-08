@@ -33,14 +33,6 @@ methodSteps:
     text: "GroupKFold by match, evaluated on AUC and Brier score, to check out-of-sample robustness."
   - title: "Bernoulli null model"
     text: "500 simulations of a world with no 'punishment' effect, compared against the observed result."
-extraStatsTitle: "The effect holds (or rather, doesn't) across 10 competitions"
-extraStats:
-  - value: "7 / 10"
-    label: "competitions with a protective effect"
-  - value: "3 / 10"
-    label: "competitions with no effect"
-  - value: "0 / 10"
-    label: "competition confirming the myth"
 figuresTitle: "What the figures actually show"
 figures:
   - image: ./images/football-null-model.png
@@ -49,9 +41,39 @@ figures:
   - image: ./images/football-simpson-paradox.png
     imageAlt: "Chart illustrating Simpson's paradox: an aggregate correlation of 0.31 between wastefulness and goals conceded, which disappears minute by minute"
     caption: "Simpson's paradox, illustrated. From a distance, the most 'wasteful' teams seem to concede more (r = 0.31) — but those are mostly just weaker teams overall (Barcelona scores and defends well, Racing Santander misses and defends poorly). Minute by minute, inside a single match, the correlation vanishes."
-  - image: ./images/football-penalty.png
-    imageAlt: "Bar chart showing a 5.2% concede rate after a missed penalty versus 8.7% after a scored one"
-    caption: "Across 658 penalties, the concede rate in the following 10 minutes is lower after a missed penalty (5.2%) than after a scored one (8.7%) — the exact opposite of the myth."
+brief:
+  - label: "Question"
+    text: "Does a team that wastes its chances really end up conceding?"
+  - label: "Data"
+    text: "StatsBomb Open Data: 70,399 shots, 2,796 matches, 10 competitions (La Liga, Premier League, Serie A, Bundesliga, Ligue 1, Champions League finals, World Cup, Euro, AFCON, Copa América), 1958 to 2024."
+  - label: "Method"
+    text: "Seven stacked methods, from an event study to a Bernoulli null model: an effect only stands if it survives all of them."
+  - label: "Result"
+    text: "Myth. The observed effect is fully explained by chance and by team strength."
+  - label: "Limit"
+    text: "StatsBomb's xG model is used as is."
+charts:
+  - id: "fb-competitions"
+    title: "10 competitions, none confirms the saying"
+    caption: "In 7 competitions out of 10, wasting chances is even slightly associated with conceding less; in the other 3, the effect is null. Against a Bernoulli-simulated world, the effect is statistically indistinguishable from zero."
+  - id: "fb-missed"
+    title: "The “missed-chance curse” doesn't exist"
+    caption: "After a big chance (xG ≥ 0.4), the risk of conceding within 10 minutes is almost the same whether it was missed or scored. No significant difference."
+  - id: "fb-penalty"
+    title: "Missing a penalty, if anything, protects you"
+    caption: "Across 658 penalties, the rate of conceding in the following 10 minutes is lower after a miss than after a goal — the exact opposite of the myth. Scoring pushes the opponent to open up."
+resultsTitle: "What the data says"
+limits:
+  - "StatsBomb's xG model is used as is; building a custom xG model is the next step."
+  - "The result is about averages: it doesn't say that no team, in no match, ever cracks after a run of missed chances."
+reproduce:
+  commands: |
+    git clone https://github.com/kayouba/football-underperformance.git
+    cd football-underperformance
+    python3 -m venv .venv && source .venv/bin/activate
+    pip install -r requirements.txt
+    jupyter notebook notebooks/   # run notebooks 01 to 07 in order
+  note: "About 45 minutes on a recent Mac; the bottleneck is the Bernoulli null model. Data is re-downloaded from StatsBomb and cached."
 ---
 
 "If you don't score, you get scored on." We've all heard it so many times — on the pitch, in front of the TV, in the locker room — that most of us just absorbed it as fact, myself included, without ever really questioning it. One day I actually did: what if it's just a collective legend nobody ever checked?
@@ -63,3 +85,5 @@ A single statistical test can mislead. I put this cliché through seven, each de
 All seven point the same way: no "punishment" effect detected. The concede rate after a big chance is statistically identical whether it was scored or missed. Across 658 penalties, missing one is even slightly more protective than scoring it — the opposite of the myth. And the effect holds across 10 competitions and 66 years of data, with no notable exception.
 
 The real trap is a Simpson's paradox: at the season level, the most "wasteful" teams do concede slightly more (a 0.31 correlation) — but that correlation vanishes completely when you look minute by minute, inside individual matches. That's exactly the kind of confusion between an aggregate correlation and a causal mechanism that keeps a myth alive for decades.
+
+One last angle, the “siege”: does a team that shoots again and again without scoring eventually get punished? No again. Whether it's on 0 or more than 10 shots without a goal, its risk of conceding stays flat, around 14%.

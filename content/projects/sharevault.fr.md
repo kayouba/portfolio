@@ -32,25 +32,55 @@ methodSteps:
     text: "Checkstyle, seuil JaCoCo de 80 % sur la couche service, tests d'intégration Testcontainers sur un vrai PostgreSQL."
   - title: "Mise en production"
     text: "5 jobs GitHub Actions, images Docker multi-étapes non root, et un redéploiement Render qui n'a lieu que si tout est vert."
-extraStatsTitle: "Les tests, couche par couche"
-extraStats:
-  - value: "165"
-    label: "tests backend"
-  - value: "62"
-    label: "tests Angular"
-  - value: "3"
-    label: "parcours Playwright de bout en bout"
 figuresTitle: "L'application"
 figures:
-  - image: ./images/sharevault-architecture.png
-    imageAlt: "Schéma d'architecture : navigateur, Nginx, Spring Boot, PostgreSQL"
-    caption: "L'architecture lancée par Docker Compose. En ligne, une variante tient dans l'offre gratuite de Render : Spring Boot sert aussi le front Angular, et les fichiers sont stockés dans PostgreSQL."
   - image: ./images/sharevault-documents.png
     imageAlt: "Liste des documents d'un utilisateur, avec taille, date de dépôt et accès aux liens"
     caption: "L'espace du propriétaire : dépôt de PDF, d'images, de texte ou de Word (10 Mo maximum), et accès aux liens de chaque document."
   - image: ./images/sharevault-public-page.png
     imageAlt: "Page publique d'un lien protégé : le visiteur doit saisir le mot de passe avant de télécharger"
     caption: "Côté destinataire, sans compte : pour un lien protégé, le nom du fichier n'est pas révélé avant la saisie du mot de passe. Chaque tentative est journalisée pour le propriétaire."
+brief:
+  - label: "Question"
+    text: "Comment partager un document par lien en gardant la main : expiration, quota, mot de passe, révocation — et prouver qui y a accédé ?"
+  - label: "Périmètre"
+    text: "Un projet personnel complet : API Spring Boot, front Angular, PostgreSQL, intégration continue et mise en production sur Render et Neon."
+  - label: "Approche"
+    text: "Règles évaluées dans un ordre strict, consultation consommée par un UPDATE conditionnel atomique, journal d'accès chaîné par SHA-256."
+  - label: "Résultat"
+    text: "En production. 230 tests ; sur 10 téléchargements simultanés d'un lien à usage unique, un seul est accordé."
+  - label: "Limite assumée"
+    text: "Le chaînage prouve la cohérence interne du journal, pas son inviolabilité face à quelqu'un qui contrôlerait toute la base."
+charts:
+  - id: "sv-flow"
+    section: "method"
+    title: "Le parcours d'un téléchargement public"
+    caption: "AccessEvaluator applique les règles dans l'ordre et le premier échec l'emporte. Il ne dépend ni de Spring Web ni de JPA et reçoit une horloge injectée : l'expiration se teste à la seconde près."
+  - id: "sv-sql"
+    section: "method"
+    title: "Vérifier et consommer en une seule requête"
+  - id: "sv-chain"
+    section: "method"
+    title: "Un journal qu'on ne peut pas réécrire en silence"
+    caption: "Chaque entrée s'ajoute en fin de chaîne sous verrou consultatif PostgreSQL, et un trigger interdit UPDATE, DELETE et TRUNCATE sur la table. La chaîne est propre à chaque lien."
+  - id: "sv-architecture"
+    title: "L'architecture"
+    caption: "L'architecture lancée par Docker Compose. En ligne, une variante tient dans l'offre gratuite de Render : Spring Boot sert aussi le front Angular, et les fichiers sont stockés dans PostgreSQL."
+  - id: "sv-tests"
+    title: "Les tests, couche par couche"
+    caption: "Checkstyle et un seuil JaCoCo de 80 % sur la couche service sont bloquants. Chaque push passe par 5 jobs GitHub Actions, et Render ne redéploie que si tout est vert."
+resultsTitle: "Ce qui tourne en production"
+limits:
+  - "Le chaînage prouve la cohérence interne du journal, pas son inviolabilité face à quelqu'un qui contrôlerait entièrement la base."
+  - "Le seuil de couverture de 80 % s'applique au package service, là où vit la logique métier, pas au projet entier."
+  - "Choix assumés pour une première version : un monolithe plutôt que des microservices, et des fichiers stockés sur disque plutôt qu'en stockage objet."
+reproduce:
+  commands: |
+    git clone https://github.com/kayouba/sharevault.git
+    cd sharevault
+    cp .env.example .env   # remplacer chaque valeur par un secret aléatoire
+    docker compose up --build
+  note: "Prérequis : Docker avec Docker Compose. L'application répond sur http://localhost:8080, et la stack refuse de démarrer si un secret manque."
 ---
 
 Chez Sopra Steria, mon travail se faisait sur une application client confidentielle : rien que je puisse montrer. Il me fallait un projet full-stack à moi, visible de bout en bout, du schéma de base de données jusqu'à la mise en production. ShareVault est ce projet.
@@ -60,5 +90,7 @@ Le principe paraît simple : déposer un document et le partager par un lien. La
 Chaque tentative d'accès, accordée ou refusée, est inscrite dans un journal chaîné : chaque entrée contient le hash de la précédente, un trigger PostgreSQL interdit toute modification, et le propriétaire vérifie l'intégrité de la chaîne en un clic. Limite assumée et documentée : ce chaînage prouve la cohérence interne du journal, pas son inviolabilité face à quelqu'un qui contrôlerait entièrement la base.
 
 La sécurité se joue dans les détails. Un lien révoqué, expiré ou inexistant renvoie exactement la même réponse, au même octet près : quelqu'un qui teste des tokens au hasard ne peut pas savoir s'il est tombé sur un lien qui a existé. Les adresses IP ne sont jamais stockées en clair, le type de chaque fichier est vérifié par sa signature binaire, et une CSP stricte bloque tout script externe.
+
+La démo en ligne est préremplie : quatre comptes fictifs — une avocate, un responsable RH, une designer, un trésorier d'association — avec des documents et des liens dans tous les états possibles. Le scénario le plus parlant se joue à deux fenêtres : la propriétaire crée un lien limité à deux consultations et protégé par mot de passe ; le destinataire se trompe de mot de passe, télécharge, épuise le quota ; la propriétaire prolonge le lien, le révoque, puis annule la révocation. Le journal retrace chaque tentative.
 
 Le projet tourne en production réelle, à coût nul : Render pour l'application, Neon pour PostgreSQL, UptimeRobot pour la surveillance. Sur un dixième de CPU, Spring Boot mettait 5 min 30 à démarrer ; le JIT C1, le GC série et un cache de classes CDS ont ramené ce temps à 1 min 30. Chacun des 16 choix d'architecture est documenté avec ses alternatives et ses limites.

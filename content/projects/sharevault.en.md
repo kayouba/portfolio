@@ -32,25 +32,55 @@ methodSteps:
     text: "Checkstyle, an 80% JaCoCo threshold on the service layer, and Testcontainers integration tests against a real PostgreSQL."
   - title: "Shipping to production"
     text: "5 GitHub Actions jobs, multi-stage non-root Docker images, and a Render redeploy that only happens when everything is green."
-extraStatsTitle: "Tests, layer by layer"
-extraStats:
-  - value: "165"
-    label: "backend tests"
-  - value: "62"
-    label: "Angular tests"
-  - value: "3"
-    label: "end-to-end Playwright journeys"
 figuresTitle: "The application"
 figures:
-  - image: ./images/sharevault-architecture-en.png
-    imageAlt: "Architecture diagram: browser, Nginx, Spring Boot, PostgreSQL"
-    caption: "The architecture Docker Compose runs. The live demo uses a variant that fits Render's free tier: Spring Boot also serves the Angular front end, and files are stored in PostgreSQL."
   - image: ./images/sharevault-documents.png
     imageAlt: "A user's document list, with size, upload date and access to share links"
     caption: "The owner's workspace: upload PDFs, images, text or Word files (10 MB max), and manage each document's links. The interface itself is in French."
   - image: ./images/sharevault-public-page.png
     imageAlt: "Public page of a protected link: the visitor must enter the password before downloading"
     caption: "The recipient's view, no account needed: for a protected link, the file name isn't revealed until the password is entered. Every attempt is logged for the owner."
+brief:
+  - label: "Question"
+    text: "How do you share a document by link while staying in control — expiry, quota, password, revocation — and prove who accessed it?"
+  - label: "Scope"
+    text: "A complete personal project: Spring Boot API, Angular front end, PostgreSQL, continuous integration and production deployment on Render and Neon."
+  - label: "Approach"
+    text: "Rules evaluated in a strict order, views consumed by a single atomic conditional UPDATE, access log chained with SHA-256."
+  - label: "Result"
+    text: "Live in production. 230 tests; out of 10 simultaneous downloads on a single-use link, exactly one is granted."
+  - label: "Stated limit"
+    text: "The chain proves the log is internally consistent, not that it is tamper-proof against someone controlling the whole database."
+charts:
+  - id: "sv-flow"
+    section: "method"
+    title: "The path of a public download"
+    caption: "AccessEvaluator applies the rules in order and the first failure wins. It depends on neither Spring Web nor JPA and gets an injected clock, so expiry can be tested to the second."
+  - id: "sv-sql"
+    section: "method"
+    title: "Check and consume in a single statement"
+  - id: "sv-chain"
+    section: "method"
+    title: "A log that can't be silently rewritten"
+    caption: "Each entry is appended under a PostgreSQL advisory lock, and a trigger forbids UPDATE, DELETE and TRUNCATE on the table. Each link has its own chain."
+  - id: "sv-architecture"
+    title: "Architecture"
+    caption: "The architecture started by Docker Compose. Online, a variant fits Render's free tier: Spring Boot also serves the Angular front end, and files are stored in PostgreSQL."
+  - id: "sv-tests"
+    title: "Tests, layer by layer"
+    caption: "Checkstyle and an 80% JaCoCo threshold on the service layer are blocking. Every push runs 5 GitHub Actions jobs, and Render only redeploys when everything is green."
+resultsTitle: "What runs in production"
+limits:
+  - "The hash chain proves the log is internally consistent, not that it is tamper-proof against someone with full control of the database."
+  - "The 80% coverage threshold applies to the service package, where the business logic lives, not to the whole project."
+  - "Deliberate choices for a first version: a monolith rather than microservices, and files stored on disk rather than in object storage."
+reproduce:
+  commands: |
+    git clone https://github.com/kayouba/sharevault.git
+    cd sharevault
+    cp .env.example .env   # replace every value with a random secret
+    docker compose up --build
+  note: "Requires Docker with Docker Compose. The app answers on http://localhost:8080, and the stack refuses to start if a secret is missing."
 ---
 
 At Sopra Steria, my work was on a confidential client application: nothing I could show. I needed a full-stack project of my own, visible end to end, from the database schema all the way to production. ShareVault is that project.
@@ -60,5 +90,7 @@ The idea sounds simple: upload a document and share it with a link. The real que
 Every access attempt, granted or refused, goes into a chained log: each entry holds the hash of the previous one, a PostgreSQL trigger forbids any modification, and the owner can verify the chain's integrity in one click. A limit stated openly in the docs: the chain proves the log's internal consistency, not that it's tamper-proof against someone in full control of the database.
 
 Security lives in the details. A revoked, expired or non-existent link returns exactly the same response, down to the byte: someone guessing tokens can't tell whether they hit a link that once existed. IP addresses are never stored in clear, each file's type is checked against its binary signature, and a strict CSP blocks any external script.
+
+The live demo comes pre-filled: four fictional accounts — a lawyer, an HR manager, a designer, a club treasurer — with documents and links in every possible state. The most telling scenario takes two windows: the owner creates a link limited to two views and protected by a password; the recipient mistypes the password, downloads, uses up the quota; the owner extends the link, revokes it, then undoes the revocation. The log traces every attempt.
 
 The project runs in real production, at zero cost: Render for the app, Neon for PostgreSQL, UptimeRobot for monitoring. On a tenth of a CPU, Spring Boot took 5 min 30 to start; the C1 JIT, the serial GC and a CDS class cache brought that down to 1 min 30. Each of the 16 architecture choices is documented with its alternatives and its limits.
