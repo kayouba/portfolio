@@ -20,10 +20,20 @@ export async function generateMetadata({
   const { locale, slug } = await params;
   const project = projects.find((p) => p.locale === locale && p.slug === slug);
   if (!project) return {};
+  // Each project page is its own canonical URL (the layout's canonical points to the homepage).
+  const pageUrl = (l: string) => `https://kayouba.pro${l === 'en' ? '/en' : ''}/projects/${slug}`;
+  const languages = Object.fromEntries(
+    projects.filter((p) => p.slug === slug).map((p) => [p.locale, pageUrl(p.locale)])
+  );
   return {
     title: `${project.title} — Kayou Ba`,
     description: project.chapo,
+    alternates: {
+      canonical: pageUrl(locale),
+      languages: { ...languages, 'x-default': pageUrl('fr') },
+    },
     openGraph: {
+      url: pageUrl(locale),
       title: project.title,
       description: project.chapo,
       images: [{ url: `https://kayouba.pro${project.image.src}`, width: project.image.width, height: project.image.height }],
