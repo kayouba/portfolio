@@ -1,8 +1,8 @@
-import Image from 'next/image';
 import { getTranslations, getLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { projects } from '#site/content';
 import { SectionHeading } from './section-heading';
+import { ProjectCardArt, projectAccentClass, projectThemeClass } from './project-art/registry';
 
 const CATEGORY_ORDER = ['software', 'data'] as const;
 
@@ -38,14 +38,15 @@ export async function ProjectsSection() {
                 return (
                   <article
                     key={project.slugLocale}
-                    className="reveal group grid gap-8 border-b border-rule py-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-14"
+                    className={`reveal group relative grid gap-8 border-b border-rule py-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-14 ${projectAccentClass(project.slug)}`}
                   >
                     <div className="flex flex-col">
-                      <span className="font-mono text-[0.72rem] tabular-nums text-sub">
+                      <span className="flex items-center gap-2.5 font-mono text-[0.72rem] tabular-nums text-sub">
+                        <span aria-hidden="true" className="h-2 w-2 rounded-full bg-p" />
                         {t('numberPrefix')} {String(counter).padStart(2, '0')}
                       </span>
                       <h4 className="mt-3 text-[clamp(1.45rem,2.6vw,1.9rem)] font-semibold leading-[1.15] tracking-[-0.02em] text-balance">
-                        <Link href={href} className="transition-colors hover:text-accent">
+                        <Link href={href} className="transition-colors hover:text-p">
                           {project.title}
                         </Link>
                       </h4>
@@ -55,7 +56,7 @@ export async function ProjectsSection() {
                         {project.heroStats.map((stat) => (
                           <div key={stat.label} className="flex flex-col-reverse justify-end">
                             <dt className="mt-1.5 text-[0.78rem] leading-snug text-sub">{stat.label}</dt>
-                            <dd className="tabular-nums text-[clamp(1.25rem,2.4vw,1.6rem)] font-semibold leading-none tracking-[-0.02em] text-accent">
+                            <dd className="tabular-nums text-[clamp(1.25rem,2.4vw,1.6rem)] font-semibold leading-none tracking-[-0.02em] text-p">
                               {stat.value}
                             </dd>
                           </div>
@@ -65,7 +66,7 @@ export async function ProjectsSection() {
                       <p className="mt-6 font-mono text-[0.72rem] leading-relaxed text-sub">{project.stack.join('  ·  ')}</p>
 
                       <div className="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-7 text-[0.92rem] font-semibold">
-                        <Link href={href} className="arrow-link inline-flex items-center gap-1.5 text-accent">
+                        <Link href={href} className="arrow-link inline-flex items-center gap-1.5 text-p">
                           {t('readMore')}
                           <span className="arrow-glyph" aria-hidden="true">
                             →
@@ -94,16 +95,15 @@ export async function ProjectsSection() {
                       </div>
                     </div>
 
-                    <Link href={href} tabIndex={-1} aria-hidden="true" className="block self-start">
-                      <div className="figure-frame overflow-hidden">
-                        <Image
-                          src={project.image}
-                          alt=""
-                          placeholder="blur"
-                          className="h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.015]"
-                          sizes="(min-width: 1024px) 600px, 100vw"
-                        />
-                      </div>
+                    <Link
+                      href={href}
+                      tabIndex={-1}
+                      aria-hidden="true"
+                      className={`relative block aspect-[400/220] self-start overflow-hidden rounded-2xl border border-p-line bg-p-tint p-4 transition-transform duration-500 ease-out group-hover:-translate-y-0.5 ${
+                        project.slug === 'f1' ? projectThemeClass('f1') : ''
+                      }`}
+                    >
+                      <ProjectCardArt slug={project.slug} locale={locale} />
                     </Link>
                   </article>
                 );

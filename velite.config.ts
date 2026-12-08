@@ -25,6 +25,29 @@ const projects = defineCollection({
         demo: s.string().optional(),
       }),
       body: s.markdown(),
+      /** Native chart (see src/components/project-art/charts) shown instead of `image` on the project page. */
+      heroChart: s.string().optional(),
+      heroChartTitle: s.string().optional(),
+      brief: s.array(s.object({ label: s.string(), text: s.string() })).optional(),
+      resultsTitle: s.string().optional(),
+      charts: s
+        .array(
+          s.object({
+            id: s.string(),
+            title: s.string(),
+            caption: s.string().optional(),
+            /** where the chart sits: inside the method section or the results section (default) */
+            section: s.enum(['method', 'results']).optional(),
+          })
+        )
+        .optional(),
+      limits: s.array(s.string()).optional(),
+      reproduce: s
+        .object({
+          commands: s.string(),
+          note: s.string().optional(),
+        })
+        .optional(),
       methodTitle: s.string().optional(),
       methodSteps: s
         .array(

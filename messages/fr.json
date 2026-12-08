@@ -40,7 +40,8 @@
       }
     ],
     "available": "Disponible immédiatement",
-    "portraitAlt": "Portrait de Kayou Ba"
+    "portraitAlt": "Portrait de Kayou Ba",
+    "logosLabel": "Parcours"
   },
   "projects": {
     "eyebrow": "Projets",
@@ -67,7 +68,19 @@
     },
     "backToProjects": "Tous les projets",
     "nextProject": "Projet suivant",
-    "stackLabel": "Stack"
+    "stackLabel": "Stack",
+    "page": {
+      "onThisPage": "Sur cette page",
+      "brief": "En bref",
+      "story": "Le projet",
+      "method": "Méthode",
+      "results": "Résultats",
+      "figures": "Figures",
+      "limits": "Limites",
+      "reproduce": "Reproduire",
+      "stack": "Stack",
+      "verdict": "MYTHE"
+    }
   },
   "about": {
     "eyebrow": "À propos",
@@ -140,7 +153,8 @@
               "Confluence"
             ]
           }
-        ]
+        ],
+        "logo": "sopra-steria"
       },
       {
         "org": "CMA CGM",
@@ -153,7 +167,8 @@
         "tags": [
           "Excel",
           "Power BI"
-        ]
+        ],
+        "logo": "cma-cgm"
       },
       {
         "org": "Master MIAGE — Université de Bordeaux",
@@ -164,7 +179,8 @@
           "Processus stochastiques, simulation, SGBD, statistiques, POO",
           "Recherche opérationnelle, gestion de projet, machine learning, big data, business intelligence"
         ],
-        "tags": []
+        "tags": [],
+        "logo": "univ-bordeaux"
       }
     ]
   },
