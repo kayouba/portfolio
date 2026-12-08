@@ -25,7 +25,9 @@ export function HashChain({ locale }: L) {
           <div key={e.n} className="flex flex-1 flex-col items-stretch gap-2 sm:flex-row sm:items-center">
             <div className="flex-1 rounded-lg border border-p-line bg-bg px-3.5 py-3 font-mono text-[0.78rem] leading-relaxed">
               <span className="font-bold text-p">{e.n}</span>{' '}
-              <span className={e.state === 'refusé' || e.state === 'denied' ? 'font-bold text-ink' : 'text-sub'}>{e.state}</span>
+              <span className={e.state === 'refusé' || e.state === 'denied' ? 'font-bold text-ink' : 'text-sub'}>
+                {e.state}
+              </span>
               <br />
               <span className="text-sub">{e.prev}</span>
             </div>
@@ -109,9 +111,8 @@ export function SqlSnippet({ locale }: L) {
         <code>
           <span className="text-p">UPDATE</span> share_link{'\n'}
           {'   '}
-          <span className="text-p">SET</span> view_count = view_count + 1{'\n'}
-          {' '}
-          <span className="text-p">WHERE</span> id = :id{'\n'}
+          <span className="text-p">SET</span> view_count = view_count + 1{'\n'} <span className="text-p">WHERE</span> id
+          = :id{'\n'}
           {'   '}
           <span className="text-p">AND</span> revoked_at IS NULL{'\n'}
           {'   '}
@@ -156,7 +157,9 @@ export function Architecture({ locale }: L) {
       <div className="grid gap-3 sm:grid-cols-[1fr_auto_1fr_auto_1.15fr] sm:items-stretch">
         {nodes.map((n, i) => (
           <Fragment key={n.t}>
-            <div className={`rounded-xl border px-4 py-4 ${i === 2 ? 'border-p bg-p text-p-ink' : 'border-p-line bg-bg'}`}>
+            <div
+              className={`rounded-xl border px-4 py-4 ${i === 2 ? 'border-p bg-p text-p-ink' : 'border-p-line bg-bg'}`}
+            >
               <p className="font-semibold">{n.t}</p>
               <p className={`mt-1 text-[0.82rem] leading-snug ${i === 2 ? 'opacity-85' : 'text-sub'}`}>{n.d}</p>
             </div>
@@ -169,7 +172,9 @@ export function Architecture({ locale }: L) {
           </Fragment>
         ))}
       </div>
-      <p aria-hidden="true" className="pr-[18%] text-right font-mono text-[0.9rem] text-sub">↓</p>
+      <p aria-hidden="true" className="pr-[18%] text-right font-mono text-[0.9rem] text-sub">
+        ↓
+      </p>
       <div className="grid gap-3 sm:grid-cols-2">
         {stores.map((st) => (
           <div key={st.t} className="rounded-xl border border-dashed border-p-line bg-bg px-4 py-3">
@@ -222,10 +227,30 @@ export function ShareVaultCardArt() {
     <svg viewBox="0 0 400 220" className="h-full w-full" aria-hidden="true">
       {[0, 1, 2, 3].map((i) => (
         <g key={i} transform={`translate(${24 + i * 92} ${70 + (i % 2) * 18})`}>
-          <rect width="72" height="62" rx="8" className={i === 3 ? 'fill-p' : 'fill-bg stroke-p-line'} strokeWidth="1.5" />
+          <rect
+            width="72"
+            height="62"
+            rx="8"
+            className={i === 3 ? 'fill-p' : 'fill-bg stroke-p-line'}
+            strokeWidth="1.5"
+          />
           <rect x="12" y="14" width="28" height="6" rx="3" className={i === 3 ? 'fill-p-ink' : 'fill-p'} />
-          <rect x="12" y="28" width="46" height="5" rx="2.5" className={i === 3 ? 'fill-p-ink opacity-70' : 'fill-p-line'} />
-          <rect x="12" y="40" width="36" height="5" rx="2.5" className={i === 3 ? 'fill-p-ink opacity-70' : 'fill-p-line'} />
+          <rect
+            x="12"
+            y="28"
+            width="46"
+            height="5"
+            rx="2.5"
+            className={i === 3 ? 'fill-p-ink opacity-70' : 'fill-p-line'}
+          />
+          <rect
+            x="12"
+            y="40"
+            width="36"
+            height="5"
+            rx="2.5"
+            className={i === 3 ? 'fill-p-ink opacity-70' : 'fill-p-line'}
+          />
           {i < 3 && <path d={`M76 31 h14`} className="stroke-p" strokeWidth="1.5" />}
         </g>
       ))}
@@ -236,4 +261,3 @@ export function ShareVaultCardArt() {
     </svg>
   );
 }
-

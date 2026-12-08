@@ -12,15 +12,7 @@ export type Bar = {
   muted?: boolean;
 };
 
-function DataTable({
-  caption,
-  head,
-  rows,
-}: {
-  caption: string;
-  head: [string, string];
-  rows: Bar[];
-}) {
+function DataTable({ caption, head, rows }: { caption: string; head: [string, string]; rows: Bar[] }) {
   return (
     <div className="sr-only">
       <table>
@@ -70,20 +62,8 @@ export function ColumnChart({
 
   return (
     <div>
-      <svg
-        viewBox={`0 0 ${W} ${height}`}
-        className="h-auto w-full overflow-visible"
-        role="img"
-        aria-label={caption}
-      >
-        <line
-          x1="0"
-          x2={W}
-          y1={top + plotH}
-          y2={top + plotH}
-          className="stroke-rule"
-          strokeWidth="1"
-        />
+      <svg viewBox={`0 0 ${W} ${height}`} className="h-auto w-full overflow-visible" role="img" aria-label={caption}>
+        <line x1="0" x2={W} y1={top + plotH} y2={top + plotH} className="stroke-rule" strokeWidth="1" />
         {bars.map((b, i) => {
           const x = i * (bw + gap);
           const h = Math.max((b.value / max) * plotH, b.value > 0 ? 2 : 0);
@@ -95,7 +75,7 @@ export function ColumnChart({
                 width={bw}
                 height={h}
                 rx="3"
-                className={b.muted ? "fill-p-line" : "fill-p"}
+                className={b.muted ? 'fill-p-line' : 'fill-p'}
               />
               <text
                 x={x + bw / 2}
@@ -107,12 +87,7 @@ export function ColumnChart({
               >
                 {b.display}
               </text>
-              <text
-                x={x + bw / 2}
-                y={height - 10}
-                textAnchor="middle"
-                className="fill-sub font-mono text-[12px]"
-              >
+              <text x={x + bw / 2} y={height - 10} textAnchor="middle" className="fill-sub font-mono text-[12px]">
                 {b.label}
               </text>
             </g>
@@ -166,15 +141,13 @@ export function CompareBars({
           <li key={b.label}>
             <div className="flex items-baseline justify-between gap-4 text-[0.92rem]">
               <span className="text-ink">{b.label}</span>
-              <span
-                className={`font-mono font-semibold tabular-nums ${b.muted ? "text-sub" : "text-p"}`}
-              >
+              <span className={`font-mono font-semibold tabular-nums ${b.muted ? 'text-sub' : 'text-p'}`}>
                 {b.display}
               </span>
             </div>
             <div className="mt-2 h-3 overflow-hidden rounded-full bg-p-tint">
               <div
-                className={`h-full rounded-full ${b.muted ? "bg-p-line" : "bg-p"}`}
+                className={`h-full rounded-full ${b.muted ? 'bg-p-line' : 'bg-p'}`}
                 style={{ width: `${(b.value / max) * 100}%` }}
               />
             </div>
@@ -187,15 +160,7 @@ export function CompareBars({
 }
 
 /** One horizontal bar split into proportional segments (e.g. win / draw / loss). */
-export function SplitBar({
-  parts,
-  caption,
-  head,
-}: {
-  parts: Bar[];
-  caption: string;
-  head: [string, string];
-}) {
+export function SplitBar({ parts, caption, head }: { parts: Bar[]; caption: string; head: [string, string] }) {
   const total = parts.reduce((s, p) => s + p.value, 0);
   return (
     <div>
@@ -204,8 +169,8 @@ export function SplitBar({
           <div
             key={p.label}
             className={`flex items-center justify-center font-mono text-[0.8rem] font-semibold ${
-              i === 1 ? "bg-p-line text-ink" : "bg-p text-p-ink"
-            } ${i > 0 ? "border-l-2 border-bg" : ""}`}
+              i === 1 ? 'bg-p-line text-ink' : 'bg-p text-p-ink'
+            } ${i > 0 ? 'border-l-2 border-bg' : ''}`}
             style={{ width: `${(p.value / total) * 100}%` }}
           >
             {p.display}
@@ -214,11 +179,7 @@ export function SplitBar({
       </div>
       <div className="mt-2 flex text-[0.82rem] text-sub" aria-hidden="true">
         {parts.map((p) => (
-          <span
-            key={p.label}
-            className="text-center"
-            style={{ width: `${(p.value / total) * 100}%` }}
-          >
+          <span key={p.label} className="text-center" style={{ width: `${(p.value / total) * 100}%` }}>
             {p.label}
           </span>
         ))}

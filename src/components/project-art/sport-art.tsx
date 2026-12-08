@@ -28,24 +28,128 @@ export function VerdictStamp({ label }: { label: string }) {
   );
 }
 
-/** 10 competitions: 7 protective effect, 3 neutral, 0 confirming the myth. */
-export function CompetitionGrid({ locale }: L) {
-  const dots = [...Array(7).fill('protect'), ...Array(3).fill('neutral')] as const;
-  const legend = fr(locale)
-    ? ['effet protecteur', 'effet neutre', 'confirme le mythe']
-    : ['protective effect', 'neutral effect', 'confirms the myth'];
+/**
+ * Forest plot by competition, values from football-underperformance/outputs/figures/pub_07_forest_plot.png:
+ * change in the probability of conceding within 10 minutes (percentage points) when a team underperforms its xG.
+ */
+const FOREST = [
+  { fr: 'Coupe du Roi', en: 'Copa del Rey', n: 3, v: 21.1, sig: true },
+  { fr: 'CAN', en: 'AFCON', n: 52, v: 1.8, sig: false },
+  { fr: 'Copa América', en: 'Copa América', n: 32, v: 1.0, sig: false },
+  {
+    fr: 'Ligue des champions (finales)',
+    en: 'Champions League (finals)',
+    n: 18,
+    v: 0.8,
+    sig: false,
+  },
+  { fr: 'Coupe du monde', en: 'World Cup', n: 146, v: -0.3, sig: false },
+  { fr: 'Serie A', en: 'Serie A', n: 381, v: -0.3, sig: false },
+  { fr: 'Ligue 1', en: 'Ligue 1', n: 435, v: -0.9, sig: true },
+  { fr: 'Bundesliga', en: 'Bundesliga', n: 340, v: -1.1, sig: true },
+  { fr: 'Liga', en: 'La Liga', n: 867, v: -1.7, sig: true },
+  { fr: 'Premier League', en: 'Premier League', n: 418, v: -1.7, sig: true },
+  { fr: 'Euro', en: 'Euro', n: 102, v: -2.2, sig: true },
+];
+
+export function CompetitionForest({ locale }: L) {
+  const isFr = fr(locale);
+  const LIM = 3; // axis clipped at ±3 points; larger values are drawn as an overflow arrow
+  const num = (v: number) => {
+    const s = `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(1)}`;
+    return isFr ? s.replace('.', ',') : s;
+  };
   return (
     <figure>
-      <div className="grid grid-cols-5 gap-3 sm:grid-cols-10" role="img" aria-label={fr(locale) ? '10 compétitions : 7 à effet protecteur, 3 neutres, 0 confirmant le mythe' : '10 competitions: 7 protective, 3 neutral, 0 confirming the myth'}>
-        {dots.map((d, i) => (
-          <span key={i} className={`aspect-square rounded-full ${d === 'protect' ? 'bg-p' : 'bg-p-line'}`} />
-        ))}
+      <div
+        className="mb-3 grid grid-cols-[1fr_auto] gap-3 font-mono text-[0.7rem] text-sub sm:grid-cols-[minmax(0,15rem)_1fr_4rem]"
+        aria-hidden="true"
+      >
+        <span className="hidden sm:block" />
+        <span className="col-span-2 flex justify-between sm:col-span-1">
+          <span>← {isFr ? 'encaisse moins' : 'concedes less'}</span>
+          <span>{isFr ? 'encaisse plus' : 'concedes more'} →</span>
+        </span>
+        <span className="hidden sm:block" />
       </div>
-      <figcaption className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[0.85rem] text-sub">
-        <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-p" />7 {legend[0]}</span>
-        <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-p-line" />3 {legend[1]}</span>
-        <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full border border-p2" />0 {legend[2]}</span>
+      <ul className="flex flex-col" aria-hidden="true">
+        {FOREST.map((r) => {
+          const clipped = Math.abs(r.v) > LIM;
+          const w = (Math.min(Math.abs(r.v), LIM) / LIM) * 50;
+          return (
+            <li
+              key={r.en}
+              className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1.5 border-t border-p-line py-2 sm:grid-cols-[minmax(0,15rem)_1fr_4rem]"
+            >
+              <span className="truncate text-[0.85rem]">
+                {isFr ? r.fr : r.en} <span className="font-mono text-[0.72rem] text-sub">· {r.n}</span>
+              </span>
+              <span className="relative order-last col-span-2 h-4 sm:order-none sm:col-span-1">
+                <span className="absolute inset-y-[-6px] left-1/2 w-px bg-sub/50" />
+                <span
+                  className={`absolute top-0 h-4 rounded-sm ${r.sig ? (r.v < 0 ? 'bg-p' : 'bg-p2') : 'bg-p-line'}`}
+                  style={r.v < 0 ? { right: '50%', width: `${w}%` } : { left: '50%', width: `${w}%` }}
+                />
+                {clipped && (
+                  <span className="absolute right-0 top-1/2 -translate-y-1/2 font-mono text-[0.75rem] font-bold text-p2">
+                    →
+                  </span>
+                )}
+              </span>
+              <span
+                className={`text-right font-mono text-[0.8rem] tabular-nums ${r.sig ? 'font-semibold' : 'text-sub'}`}
+              >
+                {num(r.v)}
+                {r.sig ? '*' : ''}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      <figcaption className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-[0.8rem] text-sub">
+        <span className="flex items-center gap-2">
+          <span className="h-2.5 w-2.5 rounded-sm bg-p" />
+          {isFr ? 'gaspiller protège (significatif)' : 'wasting protects (significant)'}
+        </span>
+        <span className="flex items-center gap-2">
+          <span className="h-2.5 w-2.5 rounded-sm bg-p2" />
+          {isFr ? 'gaspiller punit (significatif)' : 'wasting punishes (significant)'}
+        </span>
+        <span className="flex items-center gap-2">
+          <span className="h-2.5 w-2.5 rounded-sm bg-p-line" />
+          {isFr ? 'non significatif' : 'not significant'}
+        </span>
+        <span>
+          {isFr
+            ? '· nombre de matchs · * p < 0,05 · en points de %'
+            : '· number of matches · * p < 0.05 · in percentage points'}
+        </span>
       </figcaption>
+      <div className="sr-only">
+        <table>
+          <caption>
+            {isFr ? 'Effet par compétition, en points de pourcentage' : 'Effect by competition, in percentage points'}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">{isFr ? 'Compétition' : 'Competition'}</th>
+              <th scope="col">{isFr ? 'Matchs' : 'Matches'}</th>
+              <th scope="col">{isFr ? 'Effet' : 'Effect'}</th>
+              <th scope="col">{isFr ? 'Significatif' : 'Significant'}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {FOREST.map((r) => (
+              <tr key={r.en}>
+                <th scope="row">{isFr ? r.fr : r.en}</th>
+                <td>{r.n}</td>
+                <td>{num(r.v)}</td>
+                <td>{r.sig ? (isFr ? 'oui' : 'yes') : isFr ? 'non' : 'no'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </figure>
   );
 }
@@ -59,8 +163,14 @@ export function FootballCardArt({ stamp }: { stamp: string }) {
         <rect x="346" y="88" width="34" height="44" />
         <path d="M290 88a24 24 0 0 0 0 44" />
       </g>
-      {Array.from({ length: 10 }).map((_, i) => (
-        <circle key={i} cx={40 + (i % 5) * 26} cy={84 + Math.floor(i / 5) * 28} r="10" className={i < 7 ? 'fill-p' : 'fill-p-line'} />
+      {Array.from({ length: 11 }).map((_, i) => (
+        <circle
+          key={i}
+          cx={40 + (i % 4) * 26}
+          cy={70 + Math.floor(i / 4) * 28}
+          r="10"
+          className={i < 7 ? 'fill-p' : i < 10 ? 'fill-p-line' : 'fill-p2'}
+        />
       ))}
       <g transform="translate(250 176) rotate(-7)">
         <rect x="-46" y="-15" width="92" height="30" rx="5" fill="none" className="stroke-p2" strokeWidth="2" />
@@ -134,11 +244,27 @@ export function WorldCupCardArt() {
   return (
     <svg viewBox="0 0 400 220" className="h-full w-full" aria-hidden="true">
       {Array.from({ length: 12 }).map((_, i) => (
-        <rect key={i} x={24 + i * 30} y="22" width="24" height="30" rx="4" className={i < 8 ? 'fill-p' : 'fill-p-line'} />
+        <rect
+          key={i}
+          x={24 + i * 30}
+          y="22"
+          width="24"
+          height="30"
+          rx="4"
+          className={i < 8 ? 'fill-p' : 'fill-p-line'}
+        />
       ))}
       <line x1="24" x2="378" y1="196" y2="196" className="stroke-p-line" strokeWidth="1" />
       {probs.map((p, i) => (
-        <rect key={i} x={30 + i * 58} y={196 - Math.max(p * 118, 2)} width="44" height={Math.max(p * 118, 2)} rx="3" className={i < 2 ? 'fill-p-line' : 'fill-p'} />
+        <rect
+          key={i}
+          x={30 + i * 58}
+          y={196 - Math.max(p * 118, 2)}
+          width="44"
+          height={Math.max(p * 118, 2)}
+          rx="3"
+          className={i < 2 ? 'fill-p-line' : 'fill-p'}
+        />
       ))}
     </svg>
   );
@@ -182,7 +308,15 @@ export function StartGrid({ locale }: L) {
   ];
   return (
     <figure>
-      <div className="grid grid-cols-2 gap-x-6 gap-y-3 sm:max-w-md" role="img" aria-label={fr(locale) ? 'Part des courses gagnées selon la position de qualification, de P1 à P5' : 'Share of races won by qualifying position, P1 to P5'}>
+      <div
+        className="grid grid-cols-2 gap-x-6 gap-y-3 sm:max-w-md"
+        role="img"
+        aria-label={
+          fr(locale)
+            ? 'Part des courses gagnées selon la position de qualification, de P1 à P5'
+            : 'Share of races won by qualifying position, P1 to P5'
+        }
+      >
         {slots.map((s) => (
           <div
             key={s.p}
@@ -206,13 +340,29 @@ export function F1CardArt() {
   const vals = [0.596, 0.748, 0.652];
   return (
     <svg viewBox="0 0 400 220" className="h-full w-full" aria-hidden="true">
-      <line x1="40" x2="370" y1={196 - 0.8 * 150} y2={196 - 0.8 * 150} className="stroke-p2" strokeDasharray="5 5" strokeWidth="1.2" opacity="0.7" />
+      <line
+        x1="40"
+        x2="370"
+        y1={196 - 0.8 * 150}
+        y2={196 - 0.8 * 150}
+        className="stroke-p2"
+        strokeDasharray="5 5"
+        strokeWidth="1.2"
+        opacity="0.7"
+      />
       <line x1="40" x2="370" y1="196" y2="196" className="stroke-rule" />
       {vals.map((v, i) => (
         <rect key={i} x={70 + i * 100} y={196 - v * 150} width="64" height={v * 150} rx="3" className="fill-p" />
       ))}
       {Array.from({ length: 16 }).map((_, i) => (
-        <rect key={i} x={280 + (i % 8) * 12} y={16 + Math.floor(i / 8) * 12} width="12" height="12" className={(i + Math.floor(i / 8)) % 2 === 0 ? 'fill-ink' : 'fill-transparent'} />
+        <rect
+          key={i}
+          x={280 + (i % 8) * 12}
+          y={16 + Math.floor(i / 8) * 12}
+          width="12"
+          height="12"
+          className={(i + Math.floor(i / 8)) % 2 === 0 ? 'fill-ink' : 'fill-transparent'}
+        />
       ))}
     </svg>
   );

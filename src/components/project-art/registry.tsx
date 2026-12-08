@@ -1,7 +1,7 @@
 import { ColumnChart, CompareBars, SplitBar, type Bar } from './charts';
 import { Architecture, HashChain, RequestFlow, ShareVaultCardArt, SqlSnippet, TestPyramid } from './sharevault-art';
 import {
-  CompetitionGrid,
+  CompetitionForest,
   F1CardArt,
   FootballCardArt,
   FormatStrip,
@@ -46,7 +46,10 @@ export function ProjectChart({ id, locale, caption }: { id: string; locale: stri
           bars={bars}
           max={100}
           caption={caption}
-          head={[fr ? 'Points du troisième' : 'Third-placed points', fr ? 'Probabilité de qualification' : 'Qualification probability']}
+          head={[
+            fr ? 'Points du troisième' : 'Third-placed points',
+            fr ? 'Probabilité de qualification' : 'Qualification probability',
+          ]}
           threshold={{ value: 50, label: fr ? 'pile ou face · 50 %' : 'coin flip · 50%' }}
         />
       );
@@ -64,7 +67,10 @@ export function ProjectChart({ id, locale, caption }: { id: string; locale: stri
           bars={bars}
           max={50}
           caption={caption}
-          head={[fr ? 'Points du troisième' : 'Third-placed points', fr ? 'Part des troisièmes' : 'Share of third-placed teams']}
+          head={[
+            fr ? 'Points du troisième' : 'Third-placed points',
+            fr ? 'Part des troisièmes' : 'Share of third-placed teams',
+          ]}
         />
       );
     }
@@ -96,7 +102,10 @@ export function ProjectChart({ id, locale, caption }: { id: string; locale: stri
           bars={raw.map(([label, value]) => ({ label, value, display: dec(value, locale) }))}
           max={1}
           caption={caption}
-          head={[fr ? 'Saison' : 'Season', fr ? 'Corrélation qualification → résultat' : 'Qualifying → result correlation']}
+          head={[
+            fr ? 'Saison' : 'Season',
+            fr ? 'Corrélation qualification → résultat' : 'Qualifying → result correlation',
+          ]}
           threshold={{ value: 0.8, label: fr ? 'seuil de « crise » · 0,80' : '“crisis” threshold · 0.80' }}
         />
       );
@@ -109,10 +118,18 @@ export function ProjectChart({ id, locale, caption }: { id: string; locale: stri
       ];
       return (
         <ColumnChart
-          bars={raw.map(([label, value, frac]) => ({ label: `${label} · ${frac}`, value, display: pct(value, locale), muted: label !== '2024' }))}
+          bars={raw.map(([label, value, frac]) => ({
+            label: `${label} · ${frac}`,
+            value,
+            display: pct(value, locale),
+            muted: label !== '2024',
+          }))}
           max={100}
           caption={caption}
-          head={[fr ? 'Saison · poles converties' : 'Season · poles converted', fr ? 'Taux pole → victoire' : 'Pole-to-win rate']}
+          head={[
+            fr ? 'Saison · poles converties' : 'Season · poles converted',
+            fr ? 'Taux pole → victoire' : 'Pole-to-win rate',
+          ]}
         />
       );
     }
@@ -124,27 +141,47 @@ export function ProjectChart({ id, locale, caption }: { id: string; locale: stri
         <CompareBars
           bars={[
             { label: fr ? 'Après un penalty raté' : 'After a missed penalty', value: 5.2, display: pct(5.2, locale) },
-            { label: fr ? 'Après un penalty marqué' : 'After a scored penalty', value: 8.7, display: pct(8.7, locale), muted: true },
+            {
+              label: fr ? 'Après un penalty marqué' : 'After a scored penalty',
+              value: 8.7,
+              display: pct(8.7, locale),
+              muted: true,
+            },
           ]}
           max={10}
           caption={caption}
-          head={[fr ? 'Situation' : 'Situation', fr ? 'Risque d’encaisser dans les 10 minutes' : 'Risk of conceding within 10 minutes']}
+          head={[
+            fr ? 'Situation' : 'Situation',
+            fr ? 'Risque d’encaisser dans les 10 minutes' : 'Risk of conceding within 10 minutes',
+          ]}
         />
       );
     case 'fb-missed':
       return (
         <CompareBars
           bars={[
-            { label: fr ? 'Après une grosse occasion ratée (xG ≥ 0,4)' : 'After a big chance missed (xG ≥ 0.4)', value: 9.9, display: pct(9.9, locale) },
-            { label: fr ? 'Après une grosse occasion marquée' : 'After a big chance scored', value: 9.3, display: pct(9.3, locale), muted: true },
+            {
+              label: fr ? 'Après une grosse occasion ratée (xG ≥ 0,4)' : 'After a big chance missed (xG ≥ 0.4)',
+              value: 9.9,
+              display: pct(9.9, locale),
+            },
+            {
+              label: fr ? 'Après une grosse occasion marquée' : 'After a big chance scored',
+              value: 9.3,
+              display: pct(9.3, locale),
+              muted: true,
+            },
           ]}
           max={12}
           caption={caption}
-          head={[fr ? 'Situation' : 'Situation', fr ? 'Risque d’encaisser dans les 10 minutes' : 'Risk of conceding within 10 minutes']}
+          head={[
+            fr ? 'Situation' : 'Situation',
+            fr ? 'Risque d’encaisser dans les 10 minutes' : 'Risk of conceding within 10 minutes',
+          ]}
         />
       );
     case 'fb-competitions':
-      return <CompetitionGrid locale={locale} />;
+      return <CompetitionForest locale={locale} />;
 
     case 'sv-architecture':
       return <Architecture locale={locale} />;
