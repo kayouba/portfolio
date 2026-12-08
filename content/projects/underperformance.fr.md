@@ -37,10 +37,10 @@ figuresTitle: "Ce que montrent les figures"
 figures:
   - image: ./images/football-null-model.png
     imageAlt: "Histogramme du modèle nul de Bernoulli : 500 saisons simulées sans effet de punition, la réalité observée tombe dans la zone attendue par hasard"
-    caption: "Le modèle nul de Bernoulli : 500 saisons simulées dans un monde où l'adage n'existe pas. La réalité observée (ligne rouge, -7,5 points de %) tombe en plein dans la zone que le hasard seul produit — aucune raison d'invoquer un effet réel."
+    caption: "Le modèle nul de Bernoulli : 500 saisons simulées dans un monde où l'adage n'existe pas. La réalité observée (ligne rouge, -7,5 points de %) tombe en plein dans la zone que produit le hasard. Rien ne justifie d'y voir un effet réel."
   - image: ./images/football-simpson-paradox.png
     imageAlt: "Graphique illustrant le paradoxe de Simpson : corrélation agrégée de 0,31 entre gaspillage et buts encaissés, qui disparaît minute par minute"
-    caption: "Le paradoxe de Simpson en image. Vu de loin, les équipes qui « gaspillent » le plus semblent concéder plus (r = 0,31) — mais ce sont surtout des équipes plus faibles dans l'absolu (Barcelone marque et défend bien, Racing Santander rate et défend mal). Minute par minute, à l'intérieur d'un même match, la corrélation s'évapore."
+    caption: "Le paradoxe de Simpson en image. Vu de loin, les équipes qui « gaspillent » le plus semblent encaisser plus (r = 0,31). Mais ce sont surtout des équipes plus faibles : Barcelone marque et défend bien, le Racing Santander rate et défend mal. Minute par minute, dans un même match, la corrélation disparaît."
 brief:
   - label: "Question"
     text: "Une équipe qui gâche ses occasions finit-elle vraiment par encaisser ?"
@@ -55,13 +55,13 @@ brief:
 charts:
   - id: "fb-competitions"
     title: "11 compétitions : une seule penche vers l'adage, sur 3 matchs"
-    caption: "Écart de probabilité d'encaisser dans les 10 minutes quand une équipe gaspille ses occasions. Dans 7 compétitions, l'écart est négatif — gaspiller va même avec moins de buts encaissés — et il est significatif dans 5 d'entre elles. Seule la Coupe du Roi penche nettement vers l'adage, sur 3 matchs : trop peu pour peser. Face au modèle nul de Bernoulli, l'effet global est indiscernable du hasard."
+    caption: "Écart de probabilité d'encaisser dans les 10 minutes quand une équipe gaspille ses occasions. Dans 7 compétitions, l'écart est négatif : gaspiller va même avec moins de buts encaissés. Il est significatif dans 5 d'entre elles. Seule la Coupe du Roi penche nettement vers l'adage, sur 3 matchs, ce qui est trop peu pour peser. Face au modèle nul de Bernoulli, l'effet global ne se distingue pas du hasard."
   - id: "fb-missed"
     title: "La « malédiction de l'occasion ratée » n'existe pas"
     caption: "Après une grosse occasion (xG ≥ 0,4), le risque d'encaisser dans les 10 minutes est quasiment le même, qu'elle soit ratée ou marquée. Aucune différence significative."
   - id: "fb-penalty"
     title: "Rater un penalty protège, plutôt"
-    caption: "Sur 658 penaltys, le taux d'encaissement dans les 10 minutes qui suivent est plus bas après un penalty raté qu'après un penalty marqué — l'exact inverse du mythe. Marquer pousse l'adversaire à se découvrir."
+    caption: "Sur 658 penaltys, on encaisse moins dans les 10 minutes qui suivent un penalty raté qu'un penalty marqué. C'est l'inverse du mythe : marquer pousse l'adversaire à se découvrir."
 resultsTitle: "Ce que disent les données"
 limits:
   - "Le modèle xG de StatsBomb est utilisé tel quel ; construire un modèle xG maison est la prochaine étape."
@@ -76,14 +76,14 @@ reproduce:
   note: "Environ 45 minutes sur un Mac récent ; le goulot d'étranglement est le modèle nul de Bernoulli. Les données sont retéléchargées depuis StatsBomb et mises en cache."
 ---
 
-« Si tu ne marques pas, tu encaisses. » On l'a tellement entendu — sur le terrain, devant la télé, dans les vestiaires — qu'on a fini par l'intégrer comme une évidence, moi y compris, sans jamais vraiment se poser la question. Un jour, je me la suis posée pour de bon : et si ce n'était qu'une légende collective, jamais vérifiée ?
+« Si tu ne marques pas, tu encaisses. » On l'entend tellement, sur le terrain, devant la télé, dans les vestiaires, qu'on finit par y croire sans se poser de question. Moi le premier. Un jour, je me la suis posée pour de bon : et si ce n'était qu'une légende que personne n'a jamais vérifiée ?
 
-Le commentateur le répète après chaque occasion manquée, comme une loi physique du football. Personne, pourtant, ne semblait l'avoir sérieusement testée — alors je m'y suis mis : 70 399 tirs, 2 796 matchs, 11 compétitions, de 1958 à 2024, données ouvertes StatsBomb.
+Les commentateurs le répètent après chaque occasion manquée, comme une loi du football. Pourtant, personne ne semblait l'avoir vraiment testé. Je m'y suis mis : 70 399 tirs, 2 796 matchs et 11 compétitions de 1958 à 2024, à partir des données ouvertes de StatsBomb.
 
 Un seul test statistique peut mentir. J'en ai fait passer sept à cet adage, conçus pour être difficiles à satisfaire par hasard : event study sur le taux de but concédé après une occasion manquée, stratification par état du score, test de permutation à 10 000 tirages, régression logistique avec erreurs clusterisées par match, validation croisée hors échantillon, et un modèle nul de Bernoulli à 500 simulations.
 
-Les sept méthodes pointent dans la même direction : aucun effet de « punition » détecté. Le taux de but concédé après une grosse occasion est statistiquement identique, qu'elle ait été convertie ou ratée. Sur 658 penaltys, en rater un protège même légèrement plus que le marquer — l'inverse du mythe. Et l'effet tient sur 11 compétitions et 66 ans de données ; la seule exception, la Coupe du Roi, repose sur 3 matchs.
+Les sept méthodes vont dans le même sens : aucun effet de « punition ». Après une grosse occasion, le risque d'encaisser est le même, qu'elle soit marquée ou ratée. Sur 658 penaltys, en rater un protège même un peu plus que le marquer. Le résultat tient sur 11 compétitions et 66 ans de données. Seule exception, la Coupe du Roi, qui ne repose que sur 3 matchs.
 
-Le vrai piège, c'est un paradoxe de Simpson : au niveau d'une saison, les équipes les plus « gaspilleuses » concèdent un peu plus (corrélation de 0,31) — mais cette corrélation s'évapore complètement minute par minute, à l'intérieur des matchs. C'est le genre de confusion entre corrélation d'ensemble et mécanisme causal qui fait vivre un mythe pendant des décennies.
+Le vrai piège est un paradoxe de Simpson. Sur une saison, les équipes les plus « gaspilleuses » encaissent un peu plus (corrélation de 0,31). Mais minute par minute, à l'intérieur des matchs, cette corrélation disparaît. Prendre une tendance d'ensemble pour une cause, c'est exactement ce qui fait durer un mythe pendant des décennies.
 
 Dernier angle, celui du « siège » : une équipe qui tire encore et encore sans marquer finit-elle par se faire punir ? Non plus. Qu'elle en soit à 0 ou à plus de 10 tirs sans but, son risque d'encaisser reste plat, autour de 14 %.

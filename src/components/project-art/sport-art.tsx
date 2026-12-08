@@ -297,7 +297,7 @@ export function TimingTower({ steps, locale }: { steps: { title: string; text: s
   );
 }
 
-/** Starting grid P1–P5 with the share of races won from each slot (2023–2025, 70 races). */
+/** Starting grid P1 to P5 with the share of races won from each slot (2023 to 2025, 70 races). */
 export function StartGrid({ locale }: L) {
   const slots = [
     { p: 1, v: '61,4 %', en: '61.4%' },
@@ -329,8 +329,8 @@ export function StartGrid({ locale }: L) {
       </div>
       <figcaption className="mt-10 text-[0.88rem] leading-relaxed text-sub">
         {fr(locale)
-          ? 'Part des courses gagnées depuis chaque place de qualification, sur les 70 courses 2023-2025. La pole l’emporte six fois sur dix ; dès la 5e place, la victoire devient exceptionnelle.'
-          : 'Share of races won from each qualifying slot across the 70 races of 2023–2025. Pole wins six times out of ten; from 5th place, a win becomes exceptional.'}
+          ? 'Part des courses gagnées depuis chaque place de qualification, sur les 70 courses de 2023 à 2025. La pole gagne six fois sur dix. À partir de la 5e place, la victoire devient rare.'
+          : 'Share of races won from each qualifying slot across the 70 races from 2023 to 2025. Pole wins six times out of ten. From 5th place on, a win becomes rare.'}
       </figcaption>
     </figure>
   );

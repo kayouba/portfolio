@@ -26,7 +26,7 @@ export async function generateMetadata({
     projects.filter((p) => p.slug === slug).map((p) => [p.locale, pageUrl(p.locale)])
   );
   return {
-    title: `${project.title} — Kayou Ba`,
+    title: `${project.title} | Kayou Ba`,
     description: project.chapo,
     alternates: {
       canonical: pageUrl(locale),

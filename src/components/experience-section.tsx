@@ -26,7 +26,7 @@ function Bullets({ items }: { items: string[] }) {
     <ul className="mt-4 flex max-w-[68ch] flex-col gap-2.5">
       {items.map((bullet) => (
         <li key={bullet} className="relative pl-5 text-[0.98rem] leading-relaxed text-ink">
-          <span aria-hidden="true" className="absolute left-0 top-[0.7em] h-px w-2.5 bg-sub" />
+          <span aria-hidden="true" className="absolute left-1 top-[0.65em] h-1.5 w-1.5 rounded-full bg-accent" />
           {bullet}
         </li>
       ))}
@@ -60,7 +60,7 @@ export async function ExperienceSection() {
               </div>
               <div>
                 <div className="flex items-center gap-4">
-                  {entry.logo && <LogoTile logo={entry.logo} name={entry.org.split(' — ')[0] ?? entry.org} />}
+                  {entry.logo && <LogoTile logo={entry.logo} name={entry.org} />}
                   <div>
                     <h3 className="text-[1.3rem] font-semibold leading-tight tracking-[-0.015em]">{entry.org}</h3>
                     <p className="mt-1 text-[0.98rem] text-accent">{entry.role}</p>

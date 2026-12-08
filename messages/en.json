@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Kayou Ba — Full Stack Developer (Java / Angular) & Data Analyst | Portfolio",
+    "title": "Kayou Ba, Full Stack Developer (Java / Angular) & Data Analyst | Portfolio",
     "description": "Portfolio of Kayou Ba, full stack Java / Angular developer and data analyst. Spring Boot and Angular web apps shipped to production, data analysis in Python and SQL, data applied to sport.",
     "keywords": "Kayou Ba, Full Stack Developer, Java, Spring Boot, Angular, Data Analyst, Python, SQL, Portfolio, Bordeaux, MIAGE"
   },
@@ -21,14 +21,14 @@
       "Full Stack Developer (Java / Angular)",
       "Data Analyst"
     ],
-    "pitch": "I build Spring Boot / Angular web applications end to end, and I analyze data to get answers that hold up — with a particular appetite for data applied to sport.",
+    "pitch": "I build Spring Boot / Angular web applications end to end, and I analyze data to get answers that hold up. Data applied to sport is my favorite playground.",
     "ctaPrimary": "Get in touch",
     "ctaSecondary": "Download my resume",
     "jumpToProjects": "See my projects",
     "signals": [
       {
         "label": "MSc MIAGE",
-        "value": "Data & AI — Bordeaux"
+        "value": "Data & AI, Bordeaux"
       },
       {
         "label": "TOEIC 985/990",
@@ -110,16 +110,16 @@
     "title": "Background",
     "items": [
       {
-        "org": "Sopra Steria — EDF account",
-        "role": "Software Engineer",
+        "org": "Sopra Steria",
+        "role": "Software Engineer, EDF account",
         "place": "Bordeaux, France",
-        "dates": "May 2024 – September 2025",
+        "dates": "May 2024 to September 2025",
         "bullets": [],
         "tags": [],
         "phases": [
           {
             "title": "Java / Angular web application maintenance",
-            "period": "Apprenticeship · 2024 – 2025",
+            "period": "Apprenticeship · 2024 to 2025",
             "bullets": [
               "HR access-management system controlling entry to EDF nuclear sites based on clearances, in an 11-person Scrum team",
               "Build and Run: impact analysis, estimating changes, operational maintenance and bug fixing",
@@ -158,9 +158,9 @@
       },
       {
         "org": "CMA CGM",
-        "role": "Data & Business Analyst — internship",
+        "role": "Data & Business Analyst (internship)",
         "place": "Nouakchott, Mauritania",
-        "dates": "April 2023 – July 2023",
+        "dates": "April to July 2023",
         "bullets": [
           "Feasibility study for an online payment solution: regulatory framework, banking requirements"
         ],
@@ -171,10 +171,10 @@
         "logo": "cma-cgm"
       },
       {
-        "org": "MSc MIAGE — University of Bordeaux",
-        "role": "Data & AI track",
+        "org": "University of Bordeaux",
+        "role": "MSc MIAGE, Data & AI track",
         "place": "Bordeaux",
-        "dates": "2023 – 2025",
+        "dates": "2023 to 2025",
         "bullets": [
           "Stochastic processes, simulation, databases, statistics, OOP",
           "Operations research, project management, machine learning, big data, business intelligence"
@@ -265,7 +265,7 @@
     "items": [
       {
         "title": "MSc MIAGE, Data & AI track",
-        "detail": "University of Bordeaux — 2025"
+        "detail": "University of Bordeaux, 2025"
       },
       {
         "title": "TOEIC 985/990",
@@ -294,7 +294,7 @@
     "copyHint": "Write to"
   },
   "footer": {
-    "text": "© 2026 Kayou Ba — Full Stack Developer & Data Analyst"
+    "text": "© 2026 Kayou Ba · Full Stack Developer & Data Analyst"
   },
   "theme": {
     "light": "Light",

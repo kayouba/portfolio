@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Kayou Ba — Développeur Full Stack Java / Angular & Data Analyst | Portfolio",
+    "title": "Kayou Ba, Développeur Full Stack Java / Angular & Data Analyst | Portfolio",
     "description": "Portfolio de Kayou Ba, développeur full stack Java / Angular et data analyst. Applications web Spring Boot et Angular mises en production, analyses de données en Python et SQL, data appliquée au sport.",
     "keywords": "Kayou Ba, Développeur Full Stack, Java, Spring Boot, Angular, Data Analyst, Python, SQL, Portfolio, Bordeaux, MIAGE"
   },
@@ -21,14 +21,14 @@
       "Développeur Full Stack Java / Angular",
       "Data Analyst"
     ],
-    "pitch": "Je conçois des applications web Spring Boot / Angular de bout en bout, et j'analyse des données pour en tirer des réponses vérifiables — avec un goût particulier pour la data appliquée au sport.",
+    "pitch": "Je conçois des applications web Spring Boot / Angular de bout en bout, et j'analyse des données pour en tirer des réponses vérifiables. J'ai un faible pour la data appliquée au sport.",
     "ctaPrimary": "Me contacter",
     "ctaSecondary": "Télécharger mon CV",
     "jumpToProjects": "Voir mes projets",
     "signals": [
       {
         "label": "Master MIAGE",
-        "value": "Data & IA — Bordeaux"
+        "value": "Data & IA, Bordeaux"
       },
       {
         "label": "TOEIC 985/990",
@@ -110,16 +110,16 @@
     "title": "Parcours",
     "items": [
       {
-        "org": "Sopra Steria — client EDF",
-        "role": "Ingénieur logiciel",
+        "org": "Sopra Steria",
+        "role": "Ingénieur logiciel, client EDF",
         "place": "Bordeaux",
-        "dates": "Mai 2024 – Septembre 2025",
+        "dates": "Mai 2024 à septembre 2025",
         "bullets": [],
         "tags": [],
         "phases": [
           {
             "title": "TMA Web Java / Angular",
-            "period": "Alternance · 2024 – 2025",
+            "period": "Alternance · 2024 à 2025",
             "bullets": [
               "SIRH de gestion des accès aux sites nucléaires EDF selon les habilitations, au sein d'une équipe Scrum de 11 personnes",
               "Build et Run : analyse d'impact, chiffrage des évolutions, maintien en condition opérationnelle et correction d'anomalies",
@@ -158,9 +158,9 @@
       },
       {
         "org": "CMA CGM",
-        "role": "Data & Business Analyst — stage",
+        "role": "Data & Business Analyst (stage)",
         "place": "Nouakchott, Mauritanie",
-        "dates": "Avril 2023 – Juillet 2023",
+        "dates": "Avril à juillet 2023",
         "bullets": [
           "Étude de faisabilité d'une solution de paiement en ligne : cadre réglementaire, exigences bancaires"
         ],
@@ -171,10 +171,10 @@
         "logo": "cma-cgm"
       },
       {
-        "org": "Master MIAGE — Université de Bordeaux",
-        "role": "Spécialisation Data & IA",
+        "org": "Université de Bordeaux",
+        "role": "Master MIAGE, spécialisation Data & IA",
         "place": "Bordeaux",
-        "dates": "2023 – 2025",
+        "dates": "2023 à 2025",
         "bullets": [
           "Processus stochastiques, simulation, SGBD, statistiques, POO",
           "Recherche opérationnelle, gestion de projet, machine learning, big data, business intelligence"
@@ -265,7 +265,7 @@
     "items": [
       {
         "title": "Master MIAGE, spécialisation Data & IA",
-        "detail": "Université de Bordeaux — 2025"
+        "detail": "Université de Bordeaux, 2025"
       },
       {
         "title": "TOEIC 985/990",
@@ -294,7 +294,7 @@
     "copyHint": "Écrire à"
   },
   "footer": {
-    "text": "© 2026 Kayou Ba — Développeur Full Stack & Data Analyst"
+    "text": "© 2026 Kayou Ba · Développeur Full Stack & Data Analyst"
   },
   "theme": {
     "light": "Clair",

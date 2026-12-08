@@ -83,7 +83,7 @@ export async function Hero() {
         <span className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-sub">{t('logosLabel')}</span>
         {orgs.map((o) => (
           <span key={o.logo} className="text-sub/80 transition-colors hover:text-ink">
-            <LogoMono logo={o.logo!} name={o.org.split(' — ')[0] ?? o.org} height={o.logo === 'sopra-steria' ? 18 : o.logo === 'cma-cgm' ? 40 : 30} />
+            <LogoMono logo={o.logo!} name={o.org} height={o.logo === 'sopra-steria' ? 18 : o.logo === 'cma-cgm' ? 40 : 30} />
           </span>
         ))}
       </div>

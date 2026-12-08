@@ -37,10 +37,10 @@ figuresTitle: "What the figures actually show"
 figures:
   - image: ./images/football-null-model.png
     imageAlt: "Histogram of the Bernoulli null model: 500 simulated seasons with no punishment effect, observed reality falls within the range chance alone produces"
-    caption: "The Bernoulli null model: 500 simulated seasons in a world where the myth doesn't exist. Observed reality (red line, -7.5 percentage points) falls squarely within the range chance alone produces — no reason to invoke a real effect."
+    caption: "The Bernoulli null model: 500 simulated seasons in a world where the saying isn't true. What we actually observe (red line, -7.5 percentage points) falls right inside the range chance produces. There's no reason to see a real effect."
   - image: ./images/football-simpson-paradox.png
     imageAlt: "Chart illustrating Simpson's paradox: an aggregate correlation of 0.31 between wastefulness and goals conceded, which disappears minute by minute"
-    caption: "Simpson's paradox, illustrated. From a distance, the most 'wasteful' teams seem to concede more (r = 0.31) — but those are mostly just weaker teams overall (Barcelona scores and defends well, Racing Santander misses and defends poorly). Minute by minute, inside a single match, the correlation vanishes."
+    caption: "Simpson's paradox, illustrated. From a distance, the most 'wasteful' teams seem to concede more (r = 0.31). But they are mostly weaker teams: Barcelona scores and defends well, Racing Santander misses and defends poorly. Minute by minute, within a single match, the correlation disappears."
 brief:
   - label: "Question"
     text: "Does a team that wastes its chances really end up conceding?"
@@ -55,13 +55,13 @@ brief:
 charts:
   - id: "fb-competitions"
     title: "11 competitions: only one leans toward the saying, on 3 matches"
-    caption: "Change in the probability of conceding within 10 minutes when a team wastes its chances. In 7 competitions the change is negative — wasting even goes with conceding less — and it is significant in 5 of them. Only the Copa del Rey leans clearly toward the saying, on 3 matches: too few to carry weight. Against the Bernoulli null model, the overall effect is indistinguishable from chance."
+    caption: "Change in the probability of conceding within 10 minutes when a team wastes its chances. In 7 competitions the change is negative: wasting even goes with conceding less. It is significant in 5 of them. Only the Copa del Rey leans clearly toward the saying, on 3 matches, which is too few to matter. Against the Bernoulli null model, the overall effect can't be told apart from chance."
   - id: "fb-missed"
     title: "The “missed-chance curse” doesn't exist"
     caption: "After a big chance (xG ≥ 0.4), the risk of conceding within 10 minutes is almost the same whether it was missed or scored. No significant difference."
   - id: "fb-penalty"
     title: "Missing a penalty, if anything, protects you"
-    caption: "Across 658 penalties, the rate of conceding in the following 10 minutes is lower after a miss than after a goal — the exact opposite of the myth. Scoring pushes the opponent to open up."
+    caption: "Across 658 penalties, teams concede less in the 10 minutes after a miss than after a goal. That's the opposite of the myth: scoring pushes the opponent to open up."
 resultsTitle: "What the data says"
 limits:
   - "StatsBomb's xG model is used as is; building a custom xG model is the next step."
@@ -76,14 +76,14 @@ reproduce:
   note: "About 45 minutes on a recent Mac; the bottleneck is the Bernoulli null model. Data is re-downloaded from StatsBomb and cached."
 ---
 
-"If you don't score, you get scored on." We've all heard it so many times — on the pitch, in front of the TV, in the locker room — that most of us just absorbed it as fact, myself included, without ever really questioning it. One day I actually did: what if it's just a collective legend nobody ever checked?
+"If you don't score, you get scored on." We hear it so often, on the pitch, on TV, in the locker room, that we end up believing it without a second thought. I did too. One day I finally asked: what if it's just a legend nobody ever checked?
 
-Commentators repeat it after every missed chance, as if it were a law of physics. Yet nobody seemed to have seriously tested it — so I did: 70,399 shots, 2,796 matches, 11 competitions, from 1958 to 2024, using StatsBomb's open data.
+Commentators repeat it after every missed chance, as if it were a law of football. Yet nobody seemed to have really tested it. So I did: 70,399 shots, 2,796 matches and 11 competitions from 1958 to 2024, using StatsBomb's open data.
 
 A single statistical test can mislead. I put this cliché through seven, each designed to be hard to pass by chance: an event study on the concede rate after a missed chance, stratification by match state, a 10,000-permutation test, logistic regression with match-clustered standard errors, out-of-sample cross-validation, and a 500-simulation Bernoulli null model.
 
-All seven point the same way: no "punishment" effect detected. The concede rate after a big chance is statistically identical whether it was scored or missed. Across 658 penalties, missing one is even slightly more protective than scoring it — the opposite of the myth. And the effect holds across 11 competitions and 66 years of data; the one exception, the Copa del Rey, rests on 3 matches.
+All seven methods point the same way: no "punishment" effect. After a big chance, the risk of conceding is the same whether it was scored or missed. Across 658 penalties, missing one even protects slightly more than scoring it. The result holds across 11 competitions and 66 years of data. The only exception is the Copa del Rey, which rests on just 3 matches.
 
-The real trap is a Simpson's paradox: at the season level, the most "wasteful" teams do concede slightly more (a 0.31 correlation) — but that correlation vanishes completely when you look minute by minute, inside individual matches. That's exactly the kind of confusion between an aggregate correlation and a causal mechanism that keeps a myth alive for decades.
+The real trap is a Simpson's paradox. Over a season, the most "wasteful" teams do concede a little more (a 0.31 correlation). But minute by minute, within matches, that correlation disappears. Mistaking an overall trend for a cause is exactly what keeps a myth alive for decades.
 
 One last angle, the “siege”: does a team that shoots again and again without scoring eventually get punished? No again. Whether it's on 0 or more than 10 shots without a goal, its risk of conceding stays flat, around 14%.
