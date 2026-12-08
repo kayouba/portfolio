@@ -1,7 +1,8 @@
 ---
 slug: underperformance
 locale: en
-order: 1
+order: 2
+category: data
 title: "\"If you don't score, you get scored on\": is the cliché actually true?"
 chapo: "It's football's most-repeated line, and nobody seems to have seriously tested it. I ran it against 70,399 shots across 10 competitions, using seven independent statistical methods."
 heroStats:

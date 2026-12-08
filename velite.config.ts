@@ -8,6 +8,7 @@ const projects = defineCollection({
       slug: s.string(),
       locale: s.enum(['fr', 'en']),
       order: s.number(),
+      category: s.enum(['software', 'data']),
       title: s.string(),
       chapo: s.string(),
       heroStats: s.array(

@@ -1,7 +1,8 @@
 ---
 slug: underperformance
 locale: fr
-order: 1
+order: 2
+category: data
 title: "« Si tu ne marques pas, tu encaisses » : et si l'adage était faux ?"
 chapo: "C'est la phrase la plus répétée du football, et personne ne semble l'avoir vraiment testée. Je l'ai confrontée à 70 399 tirs sur 10 compétitions, avec sept méthodes statistiques indépendantes."
 heroStats:
