@@ -105,13 +105,16 @@ export default async function ProjectPage({
 
   const charts = project.charts ?? [];
   const methodCharts = charts.filter((c) => c.section === 'method');
-  const resultCharts = charts.filter((c) => c.section !== 'method');
+  const storyCharts = charts.filter((c) => c.section === 'story');
+  const practiceCharts = charts.filter((c) => c.section === 'practice');
+  const resultCharts = charts.filter((c) => !c.section || c.section === 'results');
   const hasMethod = (project.methodSteps?.length ?? 0) > 0 || methodCharts.length > 0;
   const hasResults = resultCharts.length > 0 || (project.extraStats?.length ?? 0) > 0;
 
   const toc = [
-    project.brief && { id: 'en-bref', label: tp('brief') },
-    { id: 'projet', label: tp('story') },
+    project.brief && { id: 'en-bref', label: project.briefTitle ?? tp('brief') },
+    { id: 'projet', label: project.storyTitle ?? tp('story') },
+    project.practice && { id: 'pratique', label: project.practice.title },
     hasMethod && { id: 'methode', label: tp('method') },
     hasResults && { id: 'resultats', label: tp('results') },
     (project.figures?.length ?? 0) > 0 && { id: 'figures', label: tp('figures') },
@@ -249,7 +252,7 @@ export default async function ProjectPage({
             {project.brief && (
               <section id="en-bref" className="scroll-mt-24">
                 <div className="reveal rounded-2xl border border-p-line bg-p-tint p-6 sm:p-8">
-                  <h2 className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-p">{tp('brief')}</h2>
+                  <h2 className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-p">{project.briefTitle ?? tp('brief')}</h2>
                   <dl className="mt-5 flex flex-col">
                     {project.brief.map((row) => (
                       <div
@@ -265,12 +268,35 @@ export default async function ProjectPage({
               </section>
             )}
 
-            <Section id="projet" title={tp('story')}>
+            <Section id="projet" title={project.storyTitle ?? tp('story')}>
               <div
                 className="prose-body reveal text-[1.08rem] leading-[1.8] text-ink"
                 dangerouslySetInnerHTML={{ __html: project.body }}
               />
+              {storyCharts.map((c) => (
+                <div key={c.id} className="mt-12">
+                  <ChartFigure id={c.id} title={c.title} caption={c.caption} locale={locale} />
+                </div>
+              ))}
             </Section>
+
+            {project.practice && (
+              <Section id="pratique" title={project.practice.title}>
+                <ul className="reveal border-t border-p-line">
+                  {project.practice.points.map((point) => (
+                    <li key={point.title} className="border-b border-p-line py-5">
+                      <h3 className="text-[1.02rem] font-semibold">{point.title}</h3>
+                      <p className="mt-1.5 text-[0.98rem] leading-relaxed text-sub">{point.text}</p>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-14 flex flex-col gap-14">
+                  {practiceCharts.map((c) => (
+                    <ChartFigure key={c.id} id={c.id} title={c.title} caption={c.caption} locale={locale} />
+                  ))}
+                </div>
+              </Section>
+            )}
 
             {hasMethod && (
               <Section id="methode" title={project.methodTitle ?? tp('method')}>

@@ -50,6 +50,15 @@ function BigNumber({ value, text, tone }: { value: number; text: string; tone: T
   );
 }
 
+/** Credit required on anything drawn from StatsBomb data. Never recoloured: always on a light plate. */
+function StatsBombLogo() {
+  return (
+    <a href="https://github.com/statsbomb/open-data" target="_blank" rel="noopener noreferrer" className="mt-6 inline-block rounded-md bg-[#f4f1ea] px-4 py-3">
+      <Image src="/logos/statsbomb.png" alt="Hudl StatsBomb" width={2258} height={344} className="h-auto w-36" loading="eager" />
+    </a>
+  );
+}
+
 /** Out of 100 teams, how many concede within 10 minutes, with or without wasted chances? */
 export function SameRisk({ locale }: L) {
   const fr = locale === 'fr';
@@ -100,20 +109,6 @@ export function HourMark({ locale }: L) {
         { v: h.marque, tone: 'p', text: fr ? 'marquent le but suivant' : 'score the next goal' },
         { v: h.encaisse, tone: 'p2', text: fr ? 'encaissent le but suivant' : 'concede the next goal' },
         { v: h.personne, tone: 'sub', text: fr ? 'ne voient plus aucun but' : 'see no more goals' },
-      ]}
-    />
-  );
-}
-
-/** Goals scored while one side is clearly on top. */
-export function AgainstThePlay({ locale }: L) {
-  const fr = locale === 'fr';
-  const c = data.cours.contre;
-  return (
-    <Outcomes
-      parts={[
-        { v: 100 - c, tone: 'sub', text: fr ? "pour l'équipe qui domine" : 'for the team on top' },
-        { v: c, tone: 'p2', text: fr ? "pour l'équipe qui subit" : 'for the team under pressure' },
       ]}
     />
   );
@@ -259,9 +254,7 @@ export function LeagueEffects({ locale }: L) {
           ? "Risque d'encaisser multiplié par… pour 1 xG gâché de plus. 1 = aucun effet. Bande : moins de 10 % d'écart, trop petit pour compter. Entre parenthèses : intervalle à 95 %. À côté du nom : nombre de matchs."
           : 'Risk of conceding multiplied by… for 1 more wasted xG. 1 = no effect. Band: less than 10% either way, too small to matter. In brackets: 95% interval. Next to each name: number of matches.'}
       </p>
-      <a href="https://github.com/statsbomb/open-data" target="_blank" rel="noopener noreferrer" className="mt-5 inline-block rounded-md bg-[#f4f1ea] px-4 py-3">
-        <Image src="/logos/statsbomb.png" alt="Hudl StatsBomb" width={2258} height={344} className="h-auto w-36" loading="eager" />
-      </a>
+      <StatsBombLogo />
       <div className="sr-only">
       <table>
         <caption>{fr ? "Risque relatif d'encaisser pour 1 xG gâché de plus" : 'Relative risk of conceding per extra wasted xG'}</caption>
@@ -276,6 +269,128 @@ export function LeagueEffects({ locale }: L) {
         </tbody>
       </table>
       </div>
+    </div>
+  );
+}
+
+/** Germany 0-2 South Korea, 2018: cumulative xG, the match that seems to prove the saying. */
+export function OpeningMatch({ locale }: L) {
+  const fr = locale === 'fr';
+  const { allemagne, coree, minutes } = data.ouverture;
+  const germany = allemagne.courbe as Point[];
+  const korea = coree.courbe as Point[];
+  const W = 360;
+  const H = 200;
+  const end = Math.max(germany.at(-1)![0], korea.at(-1)![0]) + 1;
+  const x = (m: number) => (m / end) * (W - 34);
+  const y = (v: number) => H - (v / (1.08 * total(germany))) * H;
+  const path = (c: Point[]) => c.map(([m, v], i) => (i === 0 ? `M${x(m)} ${y(v)}` : `H${x(m)}V${y(v)}`)).join('') + `H${x(end)}`;
+  const at = (c: Point[], m: number) => c.filter((q) => q[0] <= m).at(-1)![1];
+  const minute = (s = '') => (fr ? s : s.replace('e+', '+'));
+  const names = fr ? ['Allemagne', 'Corée du Sud'] : ['Germany', 'South Korea'];
+  return (
+    <div>
+      <svg
+        viewBox={`0 -6 ${W} ${H + 28}`}
+        className="h-auto w-full max-w-lg overflow-visible"
+        role="img"
+        aria-label={
+          fr
+            ? `Allemagne : ${num(total(germany), 1, locale)} xG et aucun but. Corée du Sud : ${num(total(korea), 1, locale)} xG et deux buts, à la ${minutes[0]} et à la ${minutes[1]}.`
+            : `Germany: ${num(total(germany), 1, locale)} xG and no goal. South Korea: ${num(total(korea), 1, locale)} xG and two goals, at ${minute(minutes[0])} and ${minute(minutes[1])}.`
+        }
+      >
+        <line x1="0" x2={x(end)} y1={H} y2={H} className="stroke-p-line" />
+        <path d={path(korea)} fill="none" className="stroke-sub" strokeOpacity="0.6" strokeWidth="2" />
+        <path d={path(germany)} fill="none" className="stroke-p" strokeWidth="2.6" />
+        <text x={x(64)} y={y(at(germany, 64)) - 8} textAnchor="end" className="fill-ink text-[12px] font-semibold">
+          {names[0]}
+        </text>
+        <text x={x(64)} y={y(at(korea, 64)) + 14} className="fill-ink text-[12px]">
+          {names[1]}
+        </text>
+        {(coree.buts as Point[]).map(([m, v], i) => (
+          <g key={m}>
+            <circle cx={x(m)} cy={y(v)} r="4.5" className="fill-p2 stroke-bg" strokeWidth="1.5" />
+            <text y={y(v) + 5} textAnchor="end" className="fill-ink text-[11px]">
+              <tspan x={x(m) - 9}>{fr ? 'But' : 'Goal'}</tspan>
+              <tspan x={x(m) - 9} dy="12">
+                {minute(minutes[i])}
+              </tspan>
+            </text>
+          </g>
+        ))}
+        {[germany, korea].map((c, i) => (
+          <text key={i} x={x(end) + 6} y={y(total(c)) + 4} className={`font-mono text-[12px] ${i === 0 ? 'fill-p font-semibold' : 'fill-sub'}`}>
+            {num(total(c), 1, locale)}
+          </text>
+        ))}
+        {[0, 30, 60, 90].map((m) => (
+          <text key={m} x={x(m)} y={H + 17} textAnchor={m === 0 ? 'start' : 'middle'} className="fill-sub font-mono text-[11px]">
+            {m}&apos;
+          </text>
+        ))}
+      </svg>
+      <StatsBombLogo />
+    </div>
+  );
+}
+
+/** What people say on the touchline, the short answer, and the number behind it. */
+export function Beliefs({ locale }: L) {
+  const fr = locale === 'fr';
+  const n = (v: number, d = 0) => num(v, d, locale);
+  const { cours, sansTir, cash, additionnel } = data;
+  const rows: { said: string; answer: string; tone: Tone; detail: string }[] = fr
+    ? [
+        { said: 'Un gros raté, et on prend le but dans la foulée', answer: 'Non', tone: 'p', detail: `Dans les 5 minutes qui suivent, le risque est plutôt un peu plus bas (multiplié par ${n(cash.rr, 2)}).` },
+        { said: "À force d'attaquer, on se découvre", answer: 'Pas visible', tone: 'p', detail: `En 10 minutes, ${n(cours.subit10)} équipes sur 100 encaissent quand elles dominent, ${n(cours.equilibre10)} quand le match est équilibré.` },
+        { said: 'Ils vont marquer sur leur seule occasion', answer: 'Ça arrive', tone: 'p2', detail: `Pendant une nette domination, ${n(cours.contre)} buts sur 100 sont pour l'autre équipe.` },
+        { said: 'Il faut finir ses actions', answer: 'Plutôt oui', tone: 'p2', detail: `Une attaque sans tir est punie environ ${n(sansTir.foulee.rr)} fois plus qu'un tir sans but, dans les 30 secondes. Mais c'est rare : ${n(sansTir.foulee.sur1000)} fois sur 1\u00a0000.` },
+        { said: 'Ça se paie en fin de match', answer: 'Aucun signe', tone: 'p', detail: `Le risque dans le temps additionnel ne monte pas nettement (multiplié par ${n(additionnel.rr, 2)}), mais la mesure est peu précise.` },
+        { said: 'On va se faire tuer en contre', answer: 'On ne sait pas', tone: 'off', detail: 'Trop peu de buts en contre dans mes données pour répondre.' },
+      ]
+    : [
+        { said: 'Miss a sitter and you concede straight away', answer: 'No', tone: 'p', detail: `In the next 5 minutes the risk is, if anything, slightly lower (multiplied by ${n(cash.rr, 2)}).` },
+        { said: 'Keep attacking and you leave yourself open', answer: 'Not visible', tone: 'p', detail: `Over 10 minutes, ${n(cours.subit10)} teams in 100 concede when on top, ${n(cours.equilibre10)} when the match is even.` },
+        { said: 'They’ll score with their only chance', answer: 'It happens', tone: 'p2', detail: `While one team is clearly on top, ${n(cours.contre)} goals in 100 go to the other side.` },
+        { said: 'You have to finish your attacks', answer: 'Mostly yes', tone: 'p2', detail: `An attack without a shot is punished about ${n(sansTir.foulee.rr)} times as often as a shot that doesn’t score, within 30 seconds. But it’s rare: ${n(sansTir.foulee.sur1000)} times in 1,000.` },
+        { said: 'You pay for it at the end of the match', answer: 'No sign of it', tone: 'p', detail: `The risk in stoppage time doesn’t clearly rise (multiplied by ${n(additionnel.rr, 2)}), but the measure is imprecise.` },
+        { said: 'We’ll get killed on the break', answer: 'We can’t tell', tone: 'off', detail: 'Too few counter-attack goals in my data to answer.' },
+      ];
+  return (
+    <div>
+      <ul>
+        {rows.map((r) => (
+          <li key={r.said} className="border-b border-p-line py-4 first:pt-0 last:border-b-0">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <p className="text-[1rem] font-semibold">{fr ? `«\u00a0${r.said}\u00a0»` : `“${r.said}”`}</p>
+              <p className={`text-[0.95rem] font-semibold ${TEXT[r.tone]}`}>{r.answer}</p>
+            </div>
+            <p className="mt-1 text-[0.9rem] leading-relaxed text-sub">{r.detail}</p>
+          </li>
+        ))}
+      </ul>
+      <StatsBombLogo />
+    </div>
+  );
+}
+
+/** Out of 100 dangerous attacks, how many xG can see. */
+export function UnseenAttacks({ locale }: L) {
+  const fr = locale === 'fr';
+  const s = data.sansTir.sur100;
+  return (
+    <div>
+      <Outcomes
+        parts={[
+          { v: s.tir, tone: 'p', text: fr ? 'finissent par un tir : ce que voient les xG' : 'end with a shot: what xG can see' },
+          { v: s.passe, tone: 'sub', text: fr ? "s'arrêtent sur une passe ratée" : 'end with a failed pass' },
+          { v: s.perdu, tone: 'p2', text: fr ? 'se perdent dans la surface' : 'are lost inside the box' },
+          { v: s.horsJeu, tone: 'off', text: fr ? 'finissent hors-jeu' : 'end offside' },
+        ]}
+      />
+      <StatsBombLogo />
     </div>
   );
 }

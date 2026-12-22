@@ -29,6 +29,15 @@ const projects = defineCollection({
       heroChart: s.string().optional(),
       heroChartTitle: s.string().optional(),
       brief: s.array(s.object({ label: s.string(), text: s.string() })).optional(),
+      briefTitle: s.string().optional(),
+      storyTitle: s.string().optional(),
+      /** Optional section for practitioners: short points, then its charts. */
+      practice: s
+        .object({
+          title: s.string(),
+          points: s.array(s.object({ title: s.string(), text: s.string() })),
+        })
+        .optional(),
       resultsTitle: s.string().optional(),
       charts: s
         .array(
@@ -36,8 +45,8 @@ const projects = defineCollection({
             id: s.string(),
             title: s.string(),
             caption: s.string().optional(),
-            /** where the chart sits: inside the method section or the results section (default) */
-            section: s.enum(['method', 'results']).optional(),
+            /** where the chart sits: in the story, the practical section, the method or the results (default) */
+            section: s.enum(['story', 'practice', 'method', 'results']).optional(),
           })
         )
         .optional(),

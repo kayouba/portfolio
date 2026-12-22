@@ -33,6 +33,7 @@ export function VerdictStamp({ label }: { label: string }) {
 /** 100 teams, the ones that concede within 10 minutes in colour, under the verdict stamp. */
 export function FootballCardArt({ stamp }: { stamp: string }) {
   const conceding = Math.round(football.risque10.avec);
+  const width = stamp.length * 9.6 + 22;
   return (
     <svg viewBox="0 0 400 220" className="h-full w-full" aria-hidden="true">
       <g fill="none" className="stroke-p" strokeWidth="1.3" opacity="0.3">
@@ -50,9 +51,9 @@ export function FootballCardArt({ stamp }: { stamp: string }) {
           className={i < conceding ? 'fill-p' : 'fill-p-line'}
         />
       ))}
-      <g transform="translate(284 178) rotate(-5)">
-        <rect x="-82" y="-16" width="164" height="32" rx="5" className="fill-p-tint stroke-p2" strokeWidth="2" />
-        <text textAnchor="middle" y="5" className="fill-p2 font-mono text-[14px] font-bold" letterSpacing="1.6">
+      <g transform={`translate(${386 - width / 2} 178) rotate(-5)`}>
+        <rect x={-width / 2} y="-16" width={width} height="32" rx="5" className="fill-p-tint stroke-p2" strokeWidth="2" />
+        <text textAnchor="middle" y="5" className="fill-p2 font-mono text-[14px] font-bold" letterSpacing="1.2">
           {stamp}
         </text>
       </g>

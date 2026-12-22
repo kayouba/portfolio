@@ -1,5 +1,5 @@
 import { ColumnChart, SplitBar, type Bar } from './charts';
-import { AgainstThePlay, HourMark, LeagueEffects, SameRisk, ThreeMatches } from './football-charts';
+import { Beliefs, HourMark, LeagueEffects, OpeningMatch, SameRisk, ThreeMatches, UnseenAttacks } from './football-charts';
 import { Architecture, HashChain, RequestFlow, ShareVaultCardArt, SqlSnippet, TestPyramid } from './sharevault-art';
 import {
   F1CardArt,
@@ -142,8 +142,12 @@ export function ProjectChart({ id, locale, caption }: { id: string; locale: stri
       return <HourMark locale={locale} />;
     case 'fb-matches':
       return <ThreeMatches locale={locale} />;
-    case 'fb-counter':
-      return <AgainstThePlay locale={locale} />;
+    case 'fb-opening':
+      return <OpeningMatch locale={locale} />;
+    case 'fb-beliefs':
+      return <Beliefs locale={locale} />;
+    case 'fb-unseen':
+      return <UnseenAttacks locale={locale} />;
     case 'fb-leagues':
       return <LeagueEffects locale={locale} />;
 
@@ -167,7 +171,7 @@ export function ProjectCardArt({ slug, locale }: { slug: string; locale: string 
     case 'sharevault':
       return <ShareVaultCardArt />;
     case 'underperformance':
-      return <FootballCardArt stamp={locale === 'fr' ? 'NON CONCLUANT' : 'INCONCLUSIVE'} />;
+      return <FootballCardArt stamp={locale === 'fr' ? 'PAS DE PUNITION VISIBLE' : 'NO SIGN OF PUNISHMENT'} />;
     case 'cdm2026':
       return <WorldCupCardArt />;
     case 'f1':
