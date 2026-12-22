@@ -1,7 +1,7 @@
-import { ColumnChart, CompareBars, SplitBar, type Bar } from './charts';
+import { ColumnChart, SplitBar, type Bar } from './charts';
+import { AgainstThePlay, HourMark, LeagueEffects, SameRisk, ThreeMatches } from './football-charts';
 import { Architecture, HashChain, RequestFlow, ShareVaultCardArt, SqlSnippet, TestPyramid } from './sharevault-art';
 import {
-  CompetitionForest,
   F1CardArt,
   FootballCardArt,
   FormatStrip,
@@ -28,7 +28,7 @@ const dec = (v: number, locale: string) => (locale === 'fr' ? v.toFixed(3).repla
  * Native charts and diagrams, referenced by id from the project Markdown
  * (`heroChart`, `charts[].id`). Values come from each project's repository:
  * cdm2026-troisiemes/outputs/*.csv, f1-analysis/data/raw/f1_results_2023_2025.csv,
- * football-underperformance/README.md, sharevault/README.md.
+ * src/data/football.json (exported from football-underperformance/outputs), sharevault/README.md.
  */
 export function ProjectChart({ id, locale, caption }: { id: string; locale: string; caption: string }) {
   const fr = locale === 'fr';
@@ -136,52 +136,16 @@ export function ProjectChart({ id, locale, caption }: { id: string; locale: stri
     case 'f1-grid':
       return <StartGrid locale={locale} />;
 
-    case 'fb-penalty':
-      return (
-        <CompareBars
-          bars={[
-            { label: fr ? 'Après un penalty raté' : 'After a missed penalty', value: 5.2, display: pct(5.2, locale) },
-            {
-              label: fr ? 'Après un penalty marqué' : 'After a scored penalty',
-              value: 8.7,
-              display: pct(8.7, locale),
-              muted: true,
-            },
-          ]}
-          max={10}
-          caption={caption}
-          head={[
-            fr ? 'Situation' : 'Situation',
-            fr ? 'Risque d’encaisser dans les 10 minutes' : 'Risk of conceding within 10 minutes',
-          ]}
-        />
-      );
-    case 'fb-missed':
-      return (
-        <CompareBars
-          bars={[
-            {
-              label: fr ? 'Après une grosse occasion ratée (xG ≥ 0,4)' : 'After a big chance missed (xG ≥ 0.4)',
-              value: 9.9,
-              display: pct(9.9, locale),
-            },
-            {
-              label: fr ? 'Après une grosse occasion marquée' : 'After a big chance scored',
-              value: 9.3,
-              display: pct(9.3, locale),
-              muted: true,
-            },
-          ]}
-          max={12}
-          caption={caption}
-          head={[
-            fr ? 'Situation' : 'Situation',
-            fr ? 'Risque d’encaisser dans les 10 minutes' : 'Risk of conceding within 10 minutes',
-          ]}
-        />
-      );
-    case 'fb-competitions':
-      return <CompetitionForest locale={locale} />;
+    case 'fb-same-risk':
+      return <SameRisk locale={locale} />;
+    case 'fb-hour':
+      return <HourMark locale={locale} />;
+    case 'fb-matches':
+      return <ThreeMatches locale={locale} />;
+    case 'fb-counter':
+      return <AgainstThePlay locale={locale} />;
+    case 'fb-leagues':
+      return <LeagueEffects locale={locale} />;
 
     case 'sv-architecture':
       return <Architecture locale={locale} />;
@@ -203,7 +167,7 @@ export function ProjectCardArt({ slug, locale }: { slug: string; locale: string 
     case 'sharevault':
       return <ShareVaultCardArt />;
     case 'underperformance':
-      return <FootballCardArt stamp={locale === 'fr' ? 'MYTHE' : 'MYTH'} />;
+      return <FootballCardArt stamp={locale === 'fr' ? 'NON CONCLUANT' : 'INCONCLUSIVE'} />;
     case 'cdm2026':
       return <WorldCupCardArt />;
     case 'f1':

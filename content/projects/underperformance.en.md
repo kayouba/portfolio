@@ -3,87 +3,84 @@ slug: underperformance
 locale: en
 order: 2
 category: data
-title: "\"If you don't score, you get scored on\": is the cliché actually true?"
-chapo: "It's football's most-repeated line, and nobody seems to have seriously tested it. I ran it against 70,399 shots across 11 competitions, using seven independent statistical methods."
+title: "“If you don't score, you concede”: true or false?"
+chapo: "It's one of football's most repeated lines. I tested it on 12,605 matches from Europe's five big leagues: there is no sign that a team wasting its chances concedes clearly more."
 heroStats:
-  - value: "70,399"
-    label: "shots analyzed"
-  - value: "2,796"
-    label: "matches · 11 competitions"
-  - value: "Myth"
-    label: "verdict · p > 0.05"
-image: ./images/underperformance.png
-imageAlt: "Six summary charts showing no 'punishment' effect after a missed chance in football, final verdict: Myth"
-stack: ["Python", "pandas", "NumPy", "SciPy", "statsmodels", "scikit-learn", "StatsBomb", "Jupyter"]
+  - value: "12,605"
+    label: "matches, 2017/18 to 2023/24"
+  - value: "× 0.96"
+    label: "risk of conceding per wasted xG (0.91 to 1.02)"
+  - value: "38 / 22"
+    label: "in 100 score / concede next, after dominating an hour at 0-0"
+image: ./images/underperformance-v2.en.png
+imageAlt: "Out of 100 teams, 14 concede within the next 10 minutes, whether they wasted one goal's worth of chances or none at all"
+heroChart: "fb-same-risk"
+heroChartTitle: "Chances wasted or not, who concedes within 10 minutes?"
+stack: ["Python", "pandas", "NumPy", "statsmodels", "Matplotlib", "pytest", "Jupyter", "Understat", "StatsBomb"]
 links:
   github: "https://github.com/kayouba/football-underperformance"
-methodTitle: "All seven methods, in detail"
-methodSteps:
-  - title: "Event study"
-    text: "Comparing the concede rate in the 5, 10 and 15 minutes following a missed vs. converted chance."
-  - title: "Score-state stratification"
-    text: "Controlling for match state (leading, tied, trailing) to isolate the real effect."
-  - title: "Permutation test"
-    text: "10,000 random permutations to build a reference distribution under the null hypothesis."
-  - title: "Multiple-testing correction"
-    text: "Benjamini-Hochberg correction to avoid false positives from the large number of comparisons."
-  - title: "Logistic regression"
-    text: "Standard errors clustered by match, so correlated observations aren't double-counted."
-  - title: "Cross-validation"
-    text: "GroupKFold by match, evaluated on AUC and Brier score, to check out-of-sample robustness."
-  - title: "Bernoulli null model"
-    text: "500 simulations of a world with no 'punishment' effect, compared against the observed result."
-figuresTitle: "What the figures actually show"
-figures:
-  - image: ./images/football-null-model.png
-    imageAlt: "Histogram of the Bernoulli null model: 500 simulated seasons with no punishment effect, observed reality falls within the range chance alone produces"
-    caption: "The Bernoulli null model: 500 simulated seasons in a world where the saying isn't true. What we actually observe (red line, -7.5 percentage points) falls right inside the range chance produces. There's no reason to see a real effect."
-  - image: ./images/football-simpson-paradox.png
-    imageAlt: "Chart illustrating Simpson's paradox: an aggregate correlation of 0.31 between wastefulness and goals conceded, which disappears minute by minute"
-    caption: "Simpson's paradox, illustrated. From a distance, the most 'wasteful' teams seem to concede more (r = 0.31). But they are mostly weaker teams: Barcelona scores and defends well, Racing Santander misses and defends poorly. Minute by minute, within a single match, the correlation disappears."
 brief:
   - label: "Question"
-    text: "Does a team that wastes its chances really end up conceding?"
+    text: "Does a team that creates chances without scoring become more vulnerable?"
   - label: "Data"
-    text: "StatsBomb Open Data: 70,399 shots, 2,796 matches, 11 competitions (La Liga, Premier League, Serie A, Bundesliga, Ligue 1, Copa del Rey, Champions League finals, World Cup, Euro, AFCON, Copa América), 1958 to 2024."
+    text: "Understat: every available match from the Premier League, La Liga, Serie A, Bundesliga and Ligue 1. StatsBomb Open Data as a check, never mixed with the first source."
   - label: "Method"
-    text: "Seven stacked methods, from an event study to a Bernoulli null model: an effect only stands if it survives all of them."
+    text: "The risk of conceding, minute by minute, at comparable score, minute, team strength and dominance. The verdict rule was written before seeing the results."
   - label: "Result"
-    text: "Myth. The observed effect is fully explained by chance and by team strength."
-  - label: "Limit"
-    text: "StatsBomb's xG model is used as is."
-charts:
-  - id: "fb-competitions"
-    title: "11 competitions: only one leans toward the saying, on 3 matches"
-    caption: "Change in the probability of conceding within 10 minutes when a team wastes its chances. In 7 competitions the change is negative: wasting even goes with conceding less. It is significant in 5 of them. Only the Copa del Rey leans clearly toward the saying, on 3 matches, which is too few to matter. Against the Bernoulli null model, the overall effect can't be told apart from chance."
-  - id: "fb-missed"
-    title: "The “missed-chance curse” doesn't exist"
-    caption: "After a big chance (xG ≥ 0.4), the risk of conceding within 10 minutes is almost the same whether it was missed or scored. No significant difference."
-  - id: "fb-penalty"
-    title: "Missing a penalty, if anything, protects you"
-    caption: "Across 658 penalties, teams concede less in the 10 minutes after a miss than after a goal. That's the opposite of the myth: scoring pushes the opponent to open up."
+    text: "No sign of a punishment. For 1 more wasted xG, the risk is multiplied by 0.96 (95% interval: 0.91 to 1.02)."
+  - label: "Verdict"
+    text: "Inconclusive under the rule set in advance: the main test rules out a 10% increase, but a small effect the other way is still possible."
+methodTitle: "How to avoid fooling yourself"
+methodSteps:
+  - title: "Write the rules first"
+    text: "Hypotheses, model, thresholds and verdict rule are set in a protocol before estimating any effect."
+  - title: "Split the seasons"
+    text: "2014/15 to 2016/17 to choose the method, 2017/18 to 2023/24 for the verdict, used only once."
+  - title: "Compare like with like"
+    text: "Same score, same minute, same team strength, same dominance in the match: a Poisson regression on 2.3 million rows."
+  - title: "Don't inflate certainty"
+    text: "Minutes from the same match look alike, so uncertainty is computed per match, not per minute."
+  - title: "Test the machine"
+    text: "Across 300 simulated worlds with no effect at all, the method never declared the saying true, nor its opposite."
+  - title: "Switch sources"
+    text: "Same 1,517 matches, different xG model: 0.90 with Understat, 0.91 with StatsBomb."
 resultsTitle: "What the data says"
+charts:
+  - id: "fb-hour"
+    title: "Dominating for an hour without scoring ends well more often than badly"
+    caption: "Out of 100 teams at 0-0 after an hour that created clearly more than their opponent (a gap of 0.5 xG or more, 790 matches). Nothing unusual: teams of the same strength would be expected to give 37, 22 and 41."
+  - id: "fb-matches"
+    title: "Three dominant 0-0s, three different endings"
+    caption: "Chances created through the match (cumulative xG, penalties excluded), in green for the dominant team. The matches are picked by a rule, not by hand: the largest gap at 0-0 after 60 minutes, for each possible ending. Verona also missed a penalty (3'), not counted here."
+  - id: "fb-counter"
+    title: "The goal against the run of play is real"
+    caption: "Out of 100 goals scored while one team is clearly on top (4,806 goals), 37 go to the other side. That's why we remember them. But being on top doesn't expose you more: the team under pressure scores 11 times in 100 over 10 minutes, against 14 when the match is even."
+  - id: "fb-leagues"
+    title: "The saying doesn't show up in any of the five leagues"
+    caption: "With a different xG model, the result is almost the same. For tournaments, 314 matches are not enough: we can't tell."
 limits:
-  - "StatsBomb's xG model is used as is; building a custom xG model is the next step."
-  - "The result is about averages: it doesn't say that no team, in no match, ever cracks after a run of missed chances."
+  - "The verdict is fragile: it comes down to a few thousandths. Counting another way, in 10-minute windows, gives 1.04 (0.98 to 1.10), where an increase close to 10% isn't entirely ruled out."
+  - "A secondary test points the other way: teams concede slightly more after missing a big chance than after scoring it (12.5% vs 11.0%). The gap nearly vanishes once you account for the time lost after a goal: 1.02 (0.95 to 1.09). That correction is approximate and was decided afterwards."
+  - "This is an average. It doesn't say that no team, in no match, ever cracks after a run of missed chances."
+  - "Red cards are missing from Understat, and the study has had no outside review."
 reproduce:
   commands: |
     git clone https://github.com/kayouba/football-underperformance.git
     cd football-underperformance
-    python3 -m venv .venv && source .venv/bin/activate
+    python3.12 -m venv .venv-v2
+    source .venv-v2/bin/activate
     pip install -r requirements.txt
+    python -m pytest tests
     jupyter notebook notebooks/   # run notebooks 01 to 07 in order
-  note: "About 45 minutes on a recent Mac; the bottleneck is the Bernoulli null model. Data is re-downloaded from StatsBomb and cached."
+  note: "Data is downloaded on the first run: about 10 MB for Understat, and more than 6 GB streamed for the StatsBomb checks. The simulations are already saved. The repository is in French."
 ---
 
-"If you don't score, you get scored on." We hear it so often, on the pitch, on TV, in the locker room, that we end up believing it without a second thought. I did too. One day I finally asked: what if it's just a legend nobody ever checked?
+"If you don't score, you concede." You hear it on the pitch, on TV and in the dressing room, after every missed chance. After a while you believe it without a second thought. I did too.
 
-Commentators repeat it after every missed chance, as if it were a law of football. Yet nobody seemed to have really tested it. So I did: 70,399 shots, 2,796 matches and 11 competitions from 1958 to 2024, using StatsBomb's open data.
+I had already published an answer here: "myth". Then I reread my own work like a reader looking for the flaw, and I found several. Own goals were ignored. Many seasons only contained the matches of a single club. Every minute counted as an independent observation, which gives a false sense of certainty. **So I redid everything from scratch**, with different data and rules written in advance.
 
-A single statistical test can mislead. I put this cliché through seven, each designed to be hard to pass by chance: an event study on the concede rate after a missed chance, stratification by match state, a 10,000-permutation test, logistic regression with match-clustered standard errors, out-of-sample cross-validation, and a 500-simulation Bernoulli null model.
+The idea is simple. At every minute, add up the chances a team has created without scoring since the last goal, measured in xG: 1 xG is one expected goal. Then check whether it concedes in that minute, compared with teams in the same situation.
 
-All seven methods point the same way: no "punishment" effect. After a big chance, the risk of conceding is the same whether it was scored or missed. Across 658 penalties, missing one even protects slightly more than scoring it. The result holds across 11 competitions and 66 years of data. The only exception is the Copa del Rey, which rests on just 3 matches.
+**The result: no sign of a punishment.** The risk of conceding stays almost the same, whether the team has wasted one goal's worth of chances or none at all. But "myth" went too far. My data leaves room for a small effect, and the rule I had set says "inconclusive". I'd rather write that than round it up.
 
-The real trap is a Simpson's paradox. Over a season, the most "wasteful" teams do concede a little more (a 0.31 correlation). But minute by minute, within matches, that correlation disappears. Mistaking an overall trend for a cause is exactly what keeps a myth alive for decades.
-
-One last angle, the “siege”: does a team that shoots again and again without scoring eventually get punished? No again. Whether it's on 0 or more than 10 shots without a goal, its risk of conceding stays flat, around 14%.
+So why do we believe it so much? Probably because the punishment does happen, and it sticks: when one team is clearly on top, more than one goal in three goes to the other side. We forget more easily all the times when nothing happened.

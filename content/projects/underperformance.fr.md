@@ -3,87 +3,84 @@ slug: underperformance
 locale: fr
 order: 2
 category: data
-title: "« Si tu ne marques pas, tu encaisses » : et si l'adage était faux ?"
-chapo: "C'est la phrase la plus répétée du football, et personne ne semble l'avoir vraiment testée. Je l'ai confrontée à 70 399 tirs sur 11 compétitions, avec sept méthodes statistiques indépendantes."
+title: "« Si tu ne marques pas, tu encaisses » : vrai ou faux ?"
+chapo: "C'est l'une des phrases les plus répétées du football. Je l'ai testée sur 12 605 matchs des cinq grands championnats : on ne voit pas qu'une équipe qui gâche ses occasions encaisse nettement plus."
 heroStats:
-  - value: "70 399"
-    label: "tirs analysés"
-  - value: "2 796"
-    label: "matchs · 11 compétitions"
-  - value: "Mythe"
-    label: "verdict · p > 0,05"
-image: ./images/underperformance.png
-imageAlt: "Six graphiques de synthèse montrant l'absence d'effet 'punition' après une occasion manquée au football, verdict final : Mythe"
-stack: ["Python", "pandas", "NumPy", "SciPy", "statsmodels", "scikit-learn", "StatsBomb", "Jupyter"]
+  - value: "12 605"
+    label: "matchs, 2017/18 à 2023/24"
+  - value: "× 0,96"
+    label: "risque d'encaisser par xG gâché (0,91 à 1,02)"
+  - value: "38 / 22"
+    label: "sur 100 marquent / encaissent ensuite, après une heure de domination à 0-0"
+image: ./images/underperformance-v2.fr.png
+imageAlt: "Sur 100 équipes, 14 encaissent dans les 10 minutes qui suivent, qu'elles aient gâché l'équivalent d'un but ou rien du tout"
+heroChart: "fb-same-risk"
+heroChartTitle: "Occasions gâchées ou pas, qui encaisse dans les 10 minutes ?"
+stack: ["Python", "pandas", "NumPy", "statsmodels", "Matplotlib", "pytest", "Jupyter", "Understat", "StatsBomb"]
 links:
   github: "https://github.com/kayouba/football-underperformance"
-methodTitle: "Les sept méthodes, en détail"
-methodSteps:
-  - title: "Event study"
-    text: "Comparaison du taux de but concédé dans les 5, 10 et 15 minutes suivant une occasion manquée vs convertie."
-  - title: "Stratification par état du score"
-    text: "Contrôle de la situation du match (équipe menant, à égalité, menée) pour isoler l'effet réel."
-  - title: "Test de permutation"
-    text: "10 000 permutations aléatoires pour construire une distribution de référence sous hypothèse nulle."
-  - title: "Correction multi-tests"
-    text: "Correction de Benjamini-Hochberg pour éviter les faux positifs liés au grand nombre de comparaisons."
-  - title: "Régression logistique"
-    text: "Erreurs standards clusterisées par match, pour ne pas sur-compter des observations corrélées entre elles."
-  - title: "Validation croisée"
-    text: "GroupKFold par match, évalué en AUC et Brier score, pour vérifier la robustesse hors échantillon."
-  - title: "Modèle nul de Bernoulli"
-    text: "500 simulations d'un monde sans effet de « punition », pour comparer la réalité observée au hasard seul."
-figuresTitle: "Ce que montrent les figures"
-figures:
-  - image: ./images/football-null-model.png
-    imageAlt: "Histogramme du modèle nul de Bernoulli : 500 saisons simulées sans effet de punition, la réalité observée tombe dans la zone attendue par hasard"
-    caption: "Le modèle nul de Bernoulli : 500 saisons simulées dans un monde où l'adage n'existe pas. La réalité observée (ligne rouge, -7,5 points de %) tombe en plein dans la zone que produit le hasard. Rien ne justifie d'y voir un effet réel."
-  - image: ./images/football-simpson-paradox.png
-    imageAlt: "Graphique illustrant le paradoxe de Simpson : corrélation agrégée de 0,31 entre gaspillage et buts encaissés, qui disparaît minute par minute"
-    caption: "Le paradoxe de Simpson en image. Vu de loin, les équipes qui « gaspillent » le plus semblent encaisser plus (r = 0,31). Mais ce sont surtout des équipes plus faibles : Barcelone marque et défend bien, le Racing Santander rate et défend mal. Minute par minute, dans un même match, la corrélation disparaît."
 brief:
   - label: "Question"
-    text: "Une équipe qui gâche ses occasions finit-elle vraiment par encaisser ?"
+    text: "Une équipe qui crée des occasions sans marquer devient-elle plus vulnérable ?"
   - label: "Données"
-    text: "StatsBomb Open Data : 70 399 tirs, 2 796 matchs, 11 compétitions (Liga, Premier League, Serie A, Bundesliga, Ligue 1, Coupe du Roi, finales de Ligue des champions, Coupe du monde, Euro, CAN, Copa América), de 1958 à 2024."
+    text: "Understat : tous les matchs disponibles de Premier League, Liga, Serie A, Bundesliga et Ligue 1. StatsBomb Open Data en contrôle, sans jamais mélanger les deux."
   - label: "Méthode"
-    text: "Sept méthodes empilées, de l'event study au modèle nul de Bernoulli : un effet ne passe que s'il résiste à toutes."
+    text: "Le risque d'encaisser, minute par minute, à score, minute, force des équipes et domination comparables. Règle de verdict écrite avant de voir les résultats."
   - label: "Résultat"
-    text: "Mythe. L'effet observé s'explique entièrement par le hasard et par la force des équipes."
-  - label: "Limite"
-    text: "Le modèle xG de StatsBomb est utilisé tel quel."
-charts:
-  - id: "fb-competitions"
-    title: "11 compétitions : une seule penche vers l'adage, sur 3 matchs"
-    caption: "Écart de probabilité d'encaisser dans les 10 minutes quand une équipe gaspille ses occasions. Dans 7 compétitions, l'écart est négatif : gaspiller va même avec moins de buts encaissés. Il est significatif dans 5 d'entre elles. Seule la Coupe du Roi penche nettement vers l'adage, sur 3 matchs, ce qui est trop peu pour peser. Face au modèle nul de Bernoulli, l'effet global ne se distingue pas du hasard."
-  - id: "fb-missed"
-    title: "La « malédiction de l'occasion ratée » n'existe pas"
-    caption: "Après une grosse occasion (xG ≥ 0,4), le risque d'encaisser dans les 10 minutes est quasiment le même, qu'elle soit ratée ou marquée. Aucune différence significative."
-  - id: "fb-penalty"
-    title: "Rater un penalty protège, plutôt"
-    caption: "Sur 658 penaltys, on encaisse moins dans les 10 minutes qui suivent un penalty raté qu'un penalty marqué. C'est l'inverse du mythe : marquer pousse l'adversaire à se découvrir."
+    text: "Pas de trace d'une punition. Pour 1 xG gâché de plus, le risque est multiplié par 0,96 (intervalle à 95 % : 0,91 à 1,02)."
+  - label: "Verdict"
+    text: "Non concluant selon la règle fixée d'avance : une hausse de 10 % est écartée par le test principal, mais un petit effet inverse reste possible."
+methodTitle: "Comment éviter de se raconter une histoire"
+methodSteps:
+  - title: "Écrire les règles d'abord"
+    text: "Hypothèses, modèle, seuils et règle de verdict sont fixés dans un protocole avant d'estimer le moindre effet."
+  - title: "Séparer les saisons"
+    text: "2014/15 à 2016/17 pour choisir la méthode, 2017/18 à 2023/24 pour le verdict, une seule fois."
+  - title: "Comparer ce qui est comparable"
+    text: "Même score, même minute, même force d'équipe, même domination dans le match : une régression de Poisson sur 2,3 millions de lignes."
+  - title: "Ne pas gonfler la certitude"
+    text: "Les minutes d'un même match se ressemblent. L'incertitude est donc calculée par match, pas par minute."
+  - title: "Tester la machine"
+    text: "Sur 300 mondes simulés sans aucun effet, la méthode n'a jamais annoncé que l'adage était vrai, ni l'inverse."
+  - title: "Changer de source"
+    text: "Mêmes 1 517 matchs, autre modèle de xG : 0,90 avec Understat, 0,91 avec StatsBomb."
 resultsTitle: "Ce que disent les données"
+charts:
+  - id: "fb-hour"
+    title: "Dominer une heure sans marquer finit plus souvent bien que mal"
+    caption: "Sur 100 équipes à 0-0 à l'heure de jeu qui ont créé nettement plus que l'adversaire (0,5 xG d'écart ou plus, 790 matchs). Rien d'anormal : des équipes de même force auraient fait 37, 22 et 41."
+  - id: "fb-matches"
+    title: "Trois dominations à 0-0, trois fins différentes"
+    caption: "Occasions créées au fil du match (xG cumulés, hors penalty), en vert pour l'équipe qui domine. Les matchs sont choisis par une règle, pas à la main : le plus gros écart à 0-0 après 60 minutes, pour chaque fin possible. Vérone a aussi raté un penalty (3e), non compté ici."
+  - id: "fb-counter"
+    title: "Le but contre le cours du jeu existe"
+    caption: "Sur 100 buts marqués pendant qu'une équipe domine nettement (4 806 buts), 37 sont pour l'autre. Voilà pourquoi on s'en souvient. Mais dominer n'expose pas plus : l'équipe qui subit marque 11 fois sur 100 en 10 minutes, contre 14 quand le match est équilibré."
+  - id: "fb-leagues"
+    title: "L'adage ne ressort dans aucun des cinq championnats"
+    caption: "Avec un autre modèle de xG, le résultat est presque le même. Pour les tournois, 314 matchs ne suffisent pas : on ne peut pas savoir."
 limits:
-  - "Le modèle xG de StatsBomb est utilisé tel quel ; construire un modèle xG maison est la prochaine étape."
-  - "Le résultat porte sur des moyennes : il ne dit pas qu'aucune équipe, dans aucun match, ne craque après une série d'occasions manquées."
+  - "Le verdict est fragile : il se joue à quelques millièmes. Avec une autre façon de compter, par fenêtres de 10 minutes, on trouve 1,04 (0,98 à 1,10) : une hausse proche de 10 % n'y est pas tout à fait exclue."
+  - "Un test secondaire va dans l'autre sens : on encaisse un peu plus après une grosse occasion ratée que marquée (12,5 % contre 11,0 %). L'écart disparaît presque quand on tient compte du temps perdu après un but : 1,02 (0,95 à 1,09). Cette correction est approximative et a été décidée après coup."
+  - "C'est une moyenne. Elle ne dit pas qu'aucune équipe, dans aucun match, ne craque après une série d'occasions manquées."
+  - "Les expulsions sont absentes d'Understat, et l'étude n'a pas eu de relecture extérieure."
 reproduce:
   commands: |
     git clone https://github.com/kayouba/football-underperformance.git
     cd football-underperformance
-    python3 -m venv .venv && source .venv/bin/activate
+    python3.12 -m venv .venv-v2
+    source .venv-v2/bin/activate
     pip install -r requirements.txt
+    python -m pytest tests
     jupyter notebook notebooks/   # exécuter les notebooks 01 à 07 dans l'ordre
-  note: "Environ 45 minutes sur un Mac récent ; le goulot d'étranglement est le modèle nul de Bernoulli. Les données sont retéléchargées depuis StatsBomb et mises en cache."
+  note: "Les données se téléchargent au premier passage : environ 10 Mo pour Understat, et plus de 6 Go lus en flux pour les contrôles StatsBomb. Les simulations sont déjà enregistrées."
 ---
 
-« Si tu ne marques pas, tu encaisses. » On l'entend tellement, sur le terrain, devant la télé, dans les vestiaires, qu'on finit par y croire sans se poser de question. Moi le premier. Un jour, je me la suis posée pour de bon : et si ce n'était qu'une légende que personne n'a jamais vérifiée ?
+« Si tu ne marques pas, tu encaisses. » On l'entend sur le terrain, devant la télé, dans les vestiaires, après chaque occasion manquée. À force, on finit par y croire sans se poser de question. Moi le premier.
 
-Les commentateurs le répètent après chaque occasion manquée, comme une loi du football. Pourtant, personne ne semblait l'avoir vraiment testé. Je m'y suis mis : 70 399 tirs, 2 796 matchs et 11 compétitions de 1958 à 2024, à partir des données ouvertes de StatsBomb.
+J'avais déjà publié une réponse ici : « mythe ». Puis j'ai relu mon travail comme un lecteur qui cherche la faille, et j'en ai trouvé plusieurs. Les buts contre son camp étaient ignorés. Beaucoup de saisons ne contenaient que les matchs d'un seul club. Chaque minute comptait comme une observation indépendante, ce qui donne une fausse impression de certitude. **J'ai donc tout refait de zéro**, avec d'autres données et des règles écrites à l'avance.
 
-Un seul test statistique peut mentir. J'en ai fait passer sept à cet adage, conçus pour être difficiles à satisfaire par hasard : event study sur le taux de but concédé après une occasion manquée, stratification par état du score, test de permutation à 10 000 tirages, régression logistique avec erreurs clusterisées par match, validation croisée hors échantillon, et un modèle nul de Bernoulli à 500 simulations.
+L'idée est simple. À chaque minute, on additionne les occasions qu'une équipe a créées sans marquer depuis le dernier but, mesurées en xG : 1 xG, c'est l'équivalent d'un but attendu. Puis on regarde si elle encaisse à cette minute, en la comparant à des équipes dans la même situation.
 
-Les sept méthodes vont dans le même sens : aucun effet de « punition ». Après une grosse occasion, le risque d'encaisser est le même, qu'elle soit marquée ou ratée. Sur 658 penaltys, en rater un protège même un peu plus que le marquer. Le résultat tient sur 11 compétitions et 66 ans de données. Seule exception, la Coupe du Roi, qui ne repose que sur 3 matchs.
+**Résultat : pas de trace d'une punition.** Le risque d'encaisser reste presque le même, que l'équipe ait gâché l'équivalent d'un but ou rien du tout. Mais « mythe » allait trop loin. Mes données laissent la place à un petit effet, et la règle que je m'étais fixée dit « non concluant ». Je préfère l'écrire que l'arrondir.
 
-Le vrai piège est un paradoxe de Simpson. Sur une saison, les équipes les plus « gaspilleuses » encaissent un peu plus (corrélation de 0,31). Mais minute par minute, à l'intérieur des matchs, cette corrélation disparaît. Prendre une tendance d'ensemble pour une cause, c'est exactement ce qui fait durer un mythe pendant des décennies.
-
-Dernier angle, celui du « siège » : une équipe qui tire encore et encore sans marquer finit-elle par se faire punir ? Non plus. Qu'elle en soit à 0 ou à plus de 10 tirs sans but, son risque d'encaisser reste plat, autour de 14 %.
+Alors pourquoi y croit-on autant ? Sans doute parce que la punition existe, et qu'elle marque : quand une équipe domine nettement, plus d'un but sur trois est pour l'autre. On oublie plus facilement toutes les fois où il ne s'est rien passé.

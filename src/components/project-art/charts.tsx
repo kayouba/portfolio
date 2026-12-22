@@ -122,43 +122,6 @@ export function ColumnChart({
   );
 }
 
-/** Horizontal comparison bars, used for "A vs B" rates. */
-export function CompareBars({
-  bars,
-  max,
-  caption,
-  head,
-}: {
-  bars: Bar[];
-  max: number;
-  caption: string;
-  head: [string, string];
-}) {
-  return (
-    <div>
-      <ul className="flex flex-col gap-5" aria-hidden="true">
-        {bars.map((b) => (
-          <li key={b.label}>
-            <div className="flex items-baseline justify-between gap-4 text-[0.92rem]">
-              <span className="text-ink">{b.label}</span>
-              <span className={`font-mono font-semibold tabular-nums ${b.muted ? 'text-sub' : 'text-p'}`}>
-                {b.display}
-              </span>
-            </div>
-            <div className="mt-2 h-3 overflow-hidden rounded-full bg-p-tint">
-              <div
-                className={`h-full rounded-full ${b.muted ? 'bg-p-line' : 'bg-p'}`}
-                style={{ width: `${(b.value / max) * 100}%` }}
-              />
-            </div>
-          </li>
-        ))}
-      </ul>
-      <DataTable caption={caption} head={head} rows={bars} />
-    </div>
-  );
-}
-
 /** One horizontal bar split into proportional segments (e.g. win / draw / loss). */
 export function SplitBar({ parts, caption, head }: { parts: Bar[]; caption: string; head: [string, string] }) {
   const total = parts.reduce((s, p) => s + p.value, 0);
