@@ -23,6 +23,7 @@ const projects = defineCollection({
       links: s.object({
         github: s.string().optional(),
         demo: s.string().optional(),
+        article: s.string().optional(),
       }),
       body: s.markdown(),
       /** Native chart (see src/components/project-art/charts) shown instead of `image` on the project page. */

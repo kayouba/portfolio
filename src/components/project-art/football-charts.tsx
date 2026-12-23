@@ -108,7 +108,7 @@ export function HourMark({ locale }: L) {
       parts={[
         { v: h.marque, tone: 'p', text: fr ? 'marquent le but suivant' : 'score the next goal' },
         { v: h.encaisse, tone: 'p2', text: fr ? 'encaissent le but suivant' : 'concede the next goal' },
-        { v: h.personne, tone: 'sub', text: fr ? 'ne voient plus aucun but' : 'see no more goals' },
+        { v: h.personne, tone: 'sub', text: fr ? 'ne voient plus de but avant la 90e' : 'see no more goals before the 90th' },
       ]}
     />
   );

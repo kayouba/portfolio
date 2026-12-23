@@ -48,6 +48,7 @@
     "title": "Quatre projets, deux terrains",
     "intro": "Une application full-stack déployée en production, et trois analyses de données appliquées au sport. Chaque projet part d'une question et se lit comme un court article.",
     "readMore": "Découvrir le projet",
+    "readArticle": "Lire l'article",
     "visitDemo": "Voir la démo en ligne",
     "numberPrefix": "Projet",
     "draftBadge": "Article bientôt en ligne",

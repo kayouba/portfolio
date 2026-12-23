@@ -48,6 +48,7 @@
     "title": "Four projects, two fields",
     "intro": "One full-stack application deployed to production, and three data analyses applied to sport. Each project starts from a question and reads like a short article.",
     "readMore": "Read the write-up",
+    "readArticle": "Read the article (in French)",
     "visitDemo": "See it live",
     "numberPrefix": "Project",
     "draftBadge": "Write-up coming soon",

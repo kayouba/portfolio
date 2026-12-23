@@ -175,7 +175,7 @@ export default async function ProjectPage({
                 <StatRow stats={project.heroStats} />
               </div>
 
-              {(project.links.demo || project.links.github) && (
+              {(project.links.demo || project.links.article || project.links.github) && (
                 <div className="mt-8 flex flex-wrap items-center gap-3">
                   {project.links.demo && (
                     <a
@@ -185,6 +185,16 @@ export default async function ProjectPage({
                       className="rounded-full bg-p px-6 py-3 text-[0.92rem] font-semibold text-p-ink transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.98]"
                     >
                       {t('visitDemo')} <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                  {project.links.article && (
+                    <a
+                      href={project.links.article}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-full bg-p px-6 py-3 text-[0.92rem] font-semibold text-p-ink transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.98]"
+                    >
+                      {t('readArticle')} <span aria-hidden="true">↗</span>
                     </a>
                   )}
                   {project.links.github && (

@@ -19,6 +19,7 @@ heroChartTitle: "Chances wasted or not, who concedes within 10 minutes?"
 stack: ["Python", "pandas", "NumPy", "statsmodels", "Matplotlib", "pytest", "Jupyter", "Understat", "StatsBomb"]
 links:
   github: "https://github.com/kayouba/football-underperformance"
+  article: "https://tewkid.substack.com/p/jai-cherche-la-punition-sur-12-605"
 briefTitle: "In 30 seconds"
 brief:
   - label: "The question"

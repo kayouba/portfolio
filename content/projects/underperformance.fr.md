@@ -19,6 +19,7 @@ heroChartTitle: "Occasions gâchées ou pas, qui encaisse dans les 10 minutes ?
 stack: ["Python", "pandas", "NumPy", "statsmodels", "Matplotlib", "pytest", "Jupyter", "Understat", "StatsBomb"]
 links:
   github: "https://github.com/kayouba/football-underperformance"
+  article: "https://tewkid.substack.com/p/jai-cherche-la-punition-sur-12-605"
 briefTitle: "En 30 secondes"
 brief:
   - label: "La question"
